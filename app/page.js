@@ -18,7 +18,7 @@ const GALLERY_CANDIDATES = Array.from(
   (_, i) => `${GALLERY_FOLDER}/photo${i + 1}.${GALLERY_EXT}`
 );
 
-const RECENT_STORAGE_KEY = "samsung_experience_store_ambala_recent_v1";
+const RECENT_STORAGE_KEY = "samsung_smartcafe_ambala_verified_v3";
 
 function probeImage(src) {
   return new Promise((resolve) => {
@@ -34,108 +34,116 @@ function probeImage(src) {
 }
 
 /* =====================================================================
-   CLIENT CONFIG — Samsung Experience Store Ambala Cantt (SmartCafe)
+   CLIENT CONFIG — Samsung SmartCafe / Samsung Experience Store Ambala Cantt
    Address: Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra,
             Sadar Bazar, Ambala Cantt, Haryana 133001
-   Phone / WhatsApp: +91 88798 10750 · 4.7★ (503 Reviews) · 10 AM – 9 PM
+   Place ID: ChIJfyd6BBe2DzkR9rFVIn8kQsI · 4.7★ (505+ Reviews) · 10 AM – 9 PM
+   Strictly 4 Verified Product Categories + Top Best-Seller Positioning
    100% Synced with samsung-experience-store-ambala/app/api/reviews/route.js
    ===================================================================== */
 const CLIENT_CONFIG = {
   clientId: "samsung_experience_store_ambala_01",
-  businessName: "Samsung Experience Store",
-  subHeading: "Exclusive Samsung Galaxy Showroom · Sadar Bazar, Ambala Cantt",
-  tagline: "EXCLUSIVE SAMSUNG MOBILE SHOWROOM & EXPERIENCE STORE IN AMBALA CANTT",
+  businessName: "Samsung SmartCafe",
+  subHeading: "Galaxy Phones · Wearables · Tabs & Books · Ambala’s #1 Store",
+  tagline: "BEST-SELLING OFFICIAL SAMSUNG SMARTCAFE IN SADAR BAZAR, AMBALA CANTT",
   description:
-    "4.7-star official Samsung Experience Store (SmartCafe – Excellent) at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt, Haryana 133001 (open daily 10 AM – 9 PM), exclusively selling all Samsung Galaxy smartphone models (Galaxy S Series, Galaxy Z Fold & Z Flip, Galaxy A Series, Galaxy M & F Series) with live demo tables, genuine sealed stock, official GST bill & warranty, EMI & exchange offers, original Samsung accessories and complete phone setup / data transfer support.",
+    "4.7-star top-selling official Samsung SmartCafe (Samsung Experience Store – Excellent) at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt, Haryana 133001 (open daily 10 AM – 9 PM), exclusively selling genuine Samsung Galaxy Smartphones (Galaxy S26 & S series, Galaxy Z Fold/Flip, Galaxy A series with live demo units), Wearables & Audio (Galaxy Watch Ultra, Watch8/9, Watch7, Galaxy Buds4 / Buds4 Pro, Galaxy Ring), Tablets & Galaxy Books (Galaxy Tab S & Tab A, Galaxy Book4 & Book6 laptops), and Original Mobile Accessories (chargers, cables, cases, covers, screen protectors).",
   city: "Sadar Bazar, Ambala Cantt, Haryana",
   fullAddress:
     "Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt, Haryana 133001",
+  streetAddress:
+    "Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar",
+  locality: "Ambala Cantt",
+  region: "Haryana",
+  postalCode: "133001",
+  country: "India",
+  hours: "Mon–Sun: 10:00 AM – 9:00 PM",
   phone: "+918879810750",
   cleanPhone: "918879810750",
-  logoUrl: "/logo.png", // /public/logo.png (na ho to SE monogram dikhega)
-  logoInitials: "SE",
-  // TODO: yahan client ka asli Google write-review link / Place ID replace kar sakte hain
+  logoUrl: "/logo.png", // /public/logo.png (na ho to SC monogram dikhega)
+  logoInitials: "SC",
   googleReviewUrl:
-    "https://search.google.com/local/writereview?placeid=REPLACE_WITH_CLIENT_PLACE_ID",
+    "https://search.google.com/local/writereview?placeid=ChIJfyd6BBe2DzkR9rFVIn8kQsI",
   mapsDirectionUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=Samsung+Experience+Store+Shop+No+5499+Nicholson+Road+opposite+Bank+of+Maharashtra+Sadar+Bazar+Ambala+Cantt+Haryana+133001",
-  // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social/Google links)
+    "https://www.google.com/maps/dir/?api=1&destination=Samsung+Experience+Store+Shop+No+5499+Nicholson+Road+opposite+Bank+of+Maharashtra+Sadar+Bazar+Ambala+Cantt+Haryana+133001&destination_place_id=ChIJfyd6BBe2DzkR9rFVIn8kQsI",
+  // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active Website & Google Page)
   instagramUrl: "",
   facebookUrl: "",
-  websiteUrl: "",
+  websiteUrl:
+    "https://www.samsungexclusivestores.in/samsung-experience-store-ambala-cantt-mobile-phone-shop-ambala-cantt-ambala-79004/Home",
   googlePageUrl:
-    "https://www.google.com/maps/search/?api=1&query=Samsung+Experience+Store+Nicholson+Road+Sadar+Bazar+Ambala+Cantt+Haryana+133001",
+    "https://www.google.com/maps/search/?api=1&query=Samsung+Experience+Store+Ambala+Cantt&query_place_id=ChIJfyd6BBe2DzkR9rFVIn8kQsI",
   agencyName: "VR Max AI",
   agencyWhatsapp: "918700660097",
   agencyPhoneDisplay: "+91 87006 60097",
   customInstruction:
-    "You are an authentic Samsung smartphone buyer in Ambala Cantt writing an unscripted Google Maps review for Samsung Experience Store (SmartCafe) at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt. Focus strictly on buying/testing Samsung Galaxy smartphones (Galaxy S Series, Galaxy Z Fold & Z Flip, Galaxy A Series, Galaxy M & F Series), live hands-on demo tables, genuine sealed stock with GST invoice & official warranty, original Samsung mobile accessories, easy EMI & old-phone exchange, official store offers and polite setup / data transfer help. Strictly NO mobile repairs, NO other phone brands, and NO home appliances. Keep it concise (20 to 50 words max). Never use robotic or repetitive openings.",
-  // NOTE: Saare 13 chip labels samsung-experience-store-ambala/app/api/reviews/route.js ke CHIPS se 100% exact synced hain
+    "You are an authentic Samsung customer in Ambala Cantt writing an unscripted Google Maps review for Samsung SmartCafe (Samsung Experience Store – Excellent) at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt — the area's #1 best-selling official Samsung showroom. Exclusively cover ONLY their 4 verified product families: (1) Galaxy Smartphones (Galaxy S26 & S series, Galaxy Z Fold/Flip, Galaxy A series with live demo units), (2) Wearables & Audio (Galaxy Watch Ultra, Watch8/9, Watch7, Galaxy Buds4 / Buds4 Pro, Galaxy Ring), (3) Tablets & Galaxy Books (Galaxy Tab S & Tab A, Galaxy Book4 & Book6 laptops), and (4) Original Mobile Accessories (chargers, cables, cases, covers, screen protectors). NEVER mention TVs, home appliances, repairs or competitor brands. Strictly 20 to 50 words max.",
+  // NOTE: Saare 13 chip labels samsung-experience-store-ambala/app/api/reviews/route.js ke CHIPS se 100% exact synced hain (staggered balanced rows)
   chips: [
     {
       label: "All",
       context:
-        "overall exclusive Samsung Galaxy mobile showroom, live hands-on demo, genuine sealed stock, EMI/exchange and buying experience at Samsung Experience Store Ambala Cantt",
+        "overall best-selling Samsung SmartCafe showroom experience in Sadar Bazar Ambala Cantt across Galaxy smartphones, wearables, tablets, Galaxy Books and original accessories",
     },
     {
-      label: "Galaxy S Series",
+      label: "Galaxy S26 & S Series",
       context:
-        "flagship Samsung Galaxy S Series smartphones tested and bought at the official Samsung Experience Store",
+        "flagship Samsung Galaxy S series smartphones (including the latest Galaxy S26 series) with live demo units",
     },
     {
       label: "Z Fold & Flip",
       context:
-        "Samsung Galaxy Z Fold and Z Flip foldable smartphones experienced live and bought with full official assurance",
-    },
-    {
-      label: "Galaxy A Series",
-      context:
-        "Samsung Galaxy A Series 5G smartphones with bright AMOLED displays, great cameras and all colour options in stock",
+        "foldable Samsung Galaxy Z Fold and Galaxy Z Flip smartphones with live demo units",
     },
     {
       label: "Live Demo",
       context:
-        "clean, bright Live Demo tables where buyers test working Samsung Galaxy phones before purchasing",
+        "hands-on live demo units across Galaxy smartphones, wearables, tablets and Galaxy Books",
     },
     {
-      label: "Galaxy M & F Series",
+      label: "Galaxy A Series",
       context:
-        "value-packed Samsung Galaxy M and F Series 5G smartphones with big batteries and honest showroom guidance",
+        "mid-range Samsung Galaxy A series smartphones with bright displays and live demo units",
     },
     {
-      label: "Original Accessories",
+      label: "Watch & Ring",
       context:
-        "genuine original Samsung mobile accessories including fast chargers, official cases, covers and Galaxy audio accessories",
+        "Samsung smartwatches (Galaxy Watch Ultra, Watch8/9, Watch7) and Galaxy Ring",
     },
     {
-      label: "Easy EMI & Exchange",
+      label: "Galaxy Buds4",
       context:
-        "transparent old-phone exchange evaluation and smooth, fast EMI financing for upgrading to a new Samsung phone",
+        "Samsung wireless earbuds (Galaxy Buds4 and Galaxy Buds4 Pro) with crisp audio and ANC",
     },
     {
-      label: "Deals & Offers",
+      label: "Galaxy Tab S & A",
       context:
-        "genuine official Samsung store offers, bank cashback and fair pricing on new Galaxy smartphones",
+        "Samsung Galaxy Tab S and Tab A series tablets for work, study and entertainment",
     },
     {
-      label: "Sealed Stock",
+      label: "Galaxy Book4 & 6",
       context:
-        "100% authentic sealed-box Samsung phones with official GST invoice and complete brand warranty",
+        "Samsung Galaxy Book4 and Galaxy Book6 series laptops with sleek lightweight builds",
     },
     {
       label: "Staff & Setup",
       context:
-        "polite, knowledgeable Samsung advisors who guide clearly and help with full phone setup and data transfer",
+        "trained polite staff, sealed-box warranty, free data transfer and quick device setup",
     },
     {
-      label: "Official Showroom",
+      label: "Original Accessories",
       context:
-        "clean, bright exclusive Samsung Experience Store (SmartCafe) atmosphere dealing only in official Samsung phones",
+        "original Samsung chargers, cables, cases, covers and screen protectors",
     },
     {
-      label: "Sadar Bazar Ambala",
+      label: "EMI & Exchange",
       context:
-        "easy-to-reach official Samsung store at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt",
+        "easy EMI options and transparent old-device exchange offers",
+    },
+    {
+      label: "Best Seller Ambala",
+      context:
+        "top-selling, most trusted official Samsung showroom in Sadar Bazar / Ambala Cantt on Nicholson Road",
     },
   ],
 };
@@ -303,6 +311,7 @@ export default function SamsungExperienceStoreAmbalaPage() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [logoFailed, setLogoFailed] = useState(false);
+  const logoBase64Ref = useRef("");
 
   // Gallery state
   const [galleryIndex, setGalleryIndex] = useState(0);
@@ -334,13 +343,40 @@ export default function SamsungExperienceStoreAmbalaPage() {
 
     setMounted(true);
 
+    // Preload /logo.png as compact base64 JPEG so Save Contact includes the showroom logo photo
+    try {
+      const img = new window.Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        try {
+          const size = 240;
+          const canvas = document.createElement("canvas");
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          ctx.fillStyle = "#ffffff";
+          ctx.fillRect(0, 0, size, size);
+          ctx.drawImage(img, 0, 0, size, size);
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+          const rawBase64 = dataUrl.split(",")[1] || "";
+          if (rawBase64) logoBase64Ref.current = rawBase64;
+        } catch {
+          // Ignore canvas errors
+        }
+      };
+      img.src = CLIENT_CONFIG.logoUrl;
+    } catch {
+      // Ignore logo preload errors
+    }
+
     return () => {
       requestIdRef.current++;
       abortControllerRef.current?.abort();
     };
   }, []);
 
-  // Opening-only 2.1-Second 3D Flagship Galaxy S & Foldable Display Intro
+  // Opening-only 2.1-Second 3D Flagship Galaxy Showcase Intro
   useEffect(() => {
     if (!mounted) return;
 
@@ -581,14 +617,89 @@ export default function SamsungExperienceStoreAmbalaPage() {
   function handleSaveContact() {
     if (!CLIENT_CONFIG.phone?.trim()) return;
     try {
-      const vcard = `BEGIN:VCARD
-VERSION:3.0
-FN:Samsung Experience Store Ambala Cantt
-ORG:Samsung Experience Store (SmartCafe)
-TEL;TYPE=CELL:${CLIENT_CONFIG.phone}
-ADR;TYPE=WORK:;;${CLIENT_CONFIG.fullAddress};;;;
-NOTE:${CLIENT_CONFIG.subHeading}
-END:VCARD`;
+      const esc = (val) =>
+        String(val || "")
+          .replace(/\\/g, "\\\\")
+          .replace(/\r?\n/g, "\\n")
+          .replace(/;/g, "\\;")
+          .replace(/,/g, "\\,");
+
+      const whatsappUrl = CLIENT_CONFIG.cleanPhone?.trim()
+        ? `https://wa.me/${CLIENT_CONFIG.cleanPhone.trim()}`
+        : "";
+
+      const productsList =
+        "Galaxy Smartphones (Galaxy Z Fold/Flip, Galaxy S26 & S Series, Galaxy A Series with Live Demo Units), Wearables & Audio (Galaxy Watch Ultra, Watch8/9, Watch7, Galaxy Buds4 / Buds4 Pro, Galaxy Ring), Tablets & Galaxy Books (Galaxy Tab S & Tab A, Galaxy Book4 & Book6 Laptops), Original Mobile Accessories (Chargers, Cables, Cases, Covers & Screen Protectors)";
+
+      const servicesList =
+        "Live In-Store Demo Units, 100% Genuine Sealed Stock & Official Warranty, Easy EMI & Exchange Offers, Free Data Transfer & Setup";
+
+      const noteLines = [
+        "Samsung SmartCafe — Ambala Cantt's #1 Best-Selling Official Samsung Store",
+        `Timings: ${CLIENT_CONFIG.hours}`,
+        `Address: ${CLIENT_CONFIG.fullAddress}`,
+        `Verified Samsung Lineup: ${productsList}`,
+        `Store Perks: ${servicesList}`,
+        whatsappUrl ? `WhatsApp: ${whatsappUrl}` : "",
+        CLIENT_CONFIG.websiteUrl ? `Website: ${CLIENT_CONFIG.websiteUrl}` : "",
+        CLIENT_CONFIG.googlePageUrl
+          ? `Google Maps: ${CLIENT_CONFIG.googlePageUrl}`
+          : "",
+        CLIENT_CONFIG.mapsDirectionUrl
+          ? `Directions: ${CLIENT_CONFIG.mapsDirectionUrl}`
+          : "",
+        CLIENT_CONFIG.googleReviewUrl
+          ? `Review Us: ${CLIENT_CONFIG.googleReviewUrl}`
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `N:;${esc("Samsung SmartCafe")};Ambala Cantt;;`,
+        `FN:${esc("Samsung SmartCafe (Ambala Cantt)")}`,
+        `ORG:${esc("Samsung Experience Store — Excellent")};${esc("Sadar Bazar, Ambala Cantt")}`,
+        `TITLE:${esc("Official Samsung Exclusive Store (Galaxy Phones, Wearables, Tabs & Books)")}`,
+        `TEL;TYPE=CELL,VOICE,PREF:${CLIENT_CONFIG.phone.trim()}`,
+        `TEL;TYPE=WORK,VOICE:${CLIENT_CONFIG.phone.trim()}`,
+        `ADR;TYPE=WORK:;;${esc(CLIENT_CONFIG.streetAddress)};${esc(
+          CLIENT_CONFIG.locality
+        )};${esc(CLIENT_CONFIG.region)};${esc(CLIENT_CONFIG.postalCode)};${esc(
+          CLIENT_CONFIG.country
+        )}`,
+        `LABEL;TYPE=WORK:${esc(CLIENT_CONFIG.fullAddress)}`,
+      ];
+
+      if (CLIENT_CONFIG.websiteUrl?.trim()) {
+        lines.push(`URL;TYPE=WORK:${CLIENT_CONFIG.websiteUrl.trim()}`);
+      }
+
+      let itemIdx = 1;
+      const pushLabeledUrl = (url, label) => {
+        if (!url?.trim()) return;
+        lines.push(`item${itemIdx}.URL:${url.trim()}`);
+        lines.push(`item${itemIdx}.X-ABLabel:${esc(label)}`);
+        itemIdx++;
+      };
+
+      pushLabeledUrl(whatsappUrl, "WhatsApp");
+      pushLabeledUrl(CLIENT_CONFIG.googlePageUrl, "Google Maps");
+      pushLabeledUrl(CLIENT_CONFIG.mapsDirectionUrl, "Get Directions");
+      pushLabeledUrl(CLIENT_CONFIG.googleReviewUrl, "Write a Google Review");
+
+      if (logoBase64Ref.current) {
+        lines.push(`PHOTO;ENCODING=b;TYPE=JPEG:${logoBase64Ref.current}`);
+      }
+
+      lines.push(
+        "CATEGORIES:Samsung SmartCafe,Samsung Experience Store,Galaxy Smartphones,Wearables,Tablets,Galaxy Books,Mobile Accessories,Ambala Cantt"
+      );
+      lines.push(`NOTE:${esc(noteLines)}`);
+      lines.push("END:VCARD");
+
+      const vcard = lines.join("\r\n");
 
       const blob = new Blob([vcard], {
         type: "text/vcard;charset=utf-8;",
@@ -598,7 +709,7 @@ END:VCARD`;
       const link = document.createElement("a");
 
       link.href = url;
-      link.download = "Samsung_Experience_Store_Ambala_Cantt.vcf";
+      link.download = "Samsung_SmartCafe_Ambala_Cantt.vcf";
 
       document.body.appendChild(link);
       link.click();
@@ -1023,7 +1134,7 @@ END:VCARD`;
                 aria-pressed={active}
                 className={`capsule-lang-btn ${active ? "active" : ""}`}
               >
-                {lang}
+                {lang === "HINGLISH" ? "HINDI" : lang}
               </button>
             );
           })}
@@ -1359,10 +1470,10 @@ END:VCARD`;
               SAMSUNG SMARTCAFE • AMBALA CANTT
             </span>
 
-            <h2 className="gallery-title">Explore Galaxy Showroom &amp; Demos</h2>
+            <h2 className="gallery-title">Explore Samsung Store &amp; Demos</h2>
 
             <p className="gallery-subtitle">
-              Galaxy S, Z Fold &amp; Flip, A, M &amp; F Series · Live Demos &amp; Accessories
+              Galaxy S26, Z Fold/Flip, A Series, Watch Ultra, Buds4, Tab S/A &amp; Galaxy Book6
             </p>
           </div>
 
