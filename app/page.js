@@ -67,7 +67,7 @@ const CLIENT_CONFIG = {
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Samsung+Experience+Store+Shop+No+5499+Nicholson+Road+opposite+Bank+of+Maharashtra+Sadar+Bazar+Ambala+Cantt+Haryana+133001&destination_place_id=ChIJfyd6BBe2DzkR9rFVIn8kQsI",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active Website & Google Page)
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/excellentcafe_ambalacantt?avpt=MXVseGE4cnUyNjhqeg==",
   facebookUrl: "",
   websiteUrl:
     "https://www.samsungexclusivestores.in/samsung-experience-store-ambala-cantt-mobile-phone-shop-ambala-cantt-ambala-79004/Home",
