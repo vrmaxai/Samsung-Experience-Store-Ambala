@@ -8,7 +8,7 @@ export const maxDuration = 30;
    SETTINGS (Cost Optimized, Fast & Hard-Locked Model)
    Permanent Length Rule: 3 to 6 Lines Maximum (Strictly 20 to 50 Words)
    Thinking-Safe Config: thinkingLevel:'minimal' + MAX_OUTPUT_TOKENS:600
-   so Gemini 3.5 Flash-Lite NEVER cuts off mid-response!
+   100% Synced with samsung-experience-store-ambala/app/page.js
    ===================================================================== */
 const MODEL = 'gemini-3.5-flash-lite'; // Hard-locked: sabse fast aur sasta model
 const MAX_ROUNDS = 3;                   // Rounds 1-2 strict, Round 3 relaxed fallback
@@ -18,59 +18,51 @@ const HISTORY_SIZE = 120;               // Server memory: pichhle 120 reviews tr
 const RECENT_WINDOW = 25;               // Lagatar 25 reviews me pattern repeat nahi hoga
 
 /* =====================================================================
-   BUSINESS PACK  (Client: Samsung Experience Store Ambala Cantt)
-   Store Name / Signage: Samsung Experience Store – Excellent (SmartCafe)
+   BUSINESS PACK  (Client: Samsung SmartCafe / Samsung Experience Store Ambala Cantt)
+   Store Signage: SAMSUNG | SmartCafe · Excellent
    Verified Address: Shop No. 5499, Nicholson Road, opposite Bank of
                      Maharashtra, Sadar Bazar, Ambala Cantt, Haryana 133001
-   Verified Phone: +91 88798 10750 | Rating: 4.7★ (503 Reviews)
-   Timings: Mon–Sun 10:00 AM – 9:00 PM
-   STRICT CLIENT CONDITIONS:
-   1. ONLY SAMSUNG MOBILE SELLING SHOWROOM (Exclusive Official Store / SmartCafe)
-      - Covers ALL Samsung Galaxy Smartphone Series:
-        Galaxy S Series (Flagship / Ultra / FE),
-        Galaxy Z Fold & Z Flip (Foldables),
-        Galaxy A Series (5G All-Rounders),
-        Galaxy M & F Series (Value & Battery 5G Phones)
-      - Live hands-on demo tables, genuine sealed-box phones with GST bill &
-        official Samsung warranty, original Samsung accessories (chargers, covers,
-        earbuds), easy EMI & old-phone exchange, store offers & phone setup /
-        data transfer help.
-   2. ZERO REPAIRS, ZERO OTHER BRANDS, ZERO HOME APPLIANCES:
-      - Strictly NO mobile repairing or service center mentions.
-      - Strictly NO iPhone/Apple, Vivo, Oppo, OnePlus, Mi, Realme, etc.
-      - Strictly NO TVs, fridges, ACs, or washing machines.
-      - NEVER confuse with Shilpa Agencies (SmartPlaza) or Kohli Telecom.
+   Verified Phone: +91 88798 10750 | Place ID: ChIJfyd6BBe2DzkR9rFVIn8kQsI
+   Rating: 4.7★ (505+ Reviews) | Timings: Mon–Sun 10:00 AM – 9:00 PM
+   Status: Top Best-Selling Official Samsung Exclusive Store in Sadar Bazar / Ambala Cantt
+   STRICTLY THESE 4 VERIFIED PRODUCT CATEGORIES ONLY (NO TVs, NO HOME APPLIANCES, NO REPAIRS):
+   1. Galaxy Smartphones:
+      - Flagship & mid-range models across Galaxy Z (Fold/Flip),
+        Galaxy S (including S26 series), and Galaxy A series, with live demo units
+   2. Wearables & Audio:
+      - Smartwatches (Galaxy Watch Ultra, Watch8/9, Watch7),
+        wireless earbuds (Galaxy Buds4 / Buds4 Pro), and Galaxy Ring
+   3. Tablets & Galaxy Books:
+      - Galaxy Tab S and Tab A series tablets alongside
+        Galaxy Book4 and Galaxy Book6 series laptops
+   4. Mobile Accessories:
+      - Original chargers, cables, cases, covers, and screen protectors
    ===================================================================== */
-const OWNER_NAME = process.env.OWNER_NAME || 'Samsung Experience Store team';
-const SHOP_WORD = 'exclusive Samsung mobile showroom and Experience Store';
-const PRODUCT_WORD = 'Samsung Galaxy S Series, Galaxy Z Fold & Z Flip, Galaxy A Series, Galaxy M & F Series smartphones, live hands-on phone demos, genuine sealed stock, EMI & exchange offers or original Samsung accessories';
+const SHOP_WORD = 'official Samsung SmartCafe and best-selling Galaxy Experience Store';
+const VENUE_ONLY_ABOUT =
+  '4.7-star top-selling official Samsung SmartCafe (Samsung Experience Store – Excellent) at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt, Haryana 133001 (open daily 10 AM – 9 PM), trusted as the #1 best-selling exclusive Samsung showroom in the area with 100% genuine sealed stock, live demo units, official warranty, easy EMI & exchange, and trained polite staff.';
+const FULL_ABOUT =
+  '4.7-star top-selling official Samsung SmartCafe (Samsung Experience Store – Excellent) at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt, Haryana 133001 (open daily 10 AM – 9 PM), exclusively selling genuine Samsung Galaxy Smartphones (Galaxy S26 & S series, Galaxy Z Fold/Flip, Galaxy A series with live demo units), Wearables & Audio (Galaxy Watch Ultra, Watch8/9, Watch7, Galaxy Buds4 / Buds4 Pro, Galaxy Ring), Tablets & Galaxy Books (Galaxy Tab S & Tab A, Galaxy Book4 & Book6 laptops), and Original Mobile Accessories (chargers, cables, cases, covers, screen protectors).';
+const PRODUCT_WORD =
+  'Samsung Galaxy S26 & S series, Galaxy Z Fold/Flip, Galaxy A series smartphones, Galaxy Watch Ultra/8/9/7, Galaxy Buds4 / Buds4 Pro, Galaxy Ring, Galaxy Tab S & Tab A tablets, Galaxy Book4 & Book6 laptops, or original Samsung chargers, cables, cases, covers and screen protectors';
 
-// Verified Samsung Mobile Selling Category groups (MODEL_SERIES):
-const MODEL_SERIES = [
-  { n: 'galaxy s|s series|ultra|flagship|galaxy ai',               w: 10, variants: [['Samsung Galaxy S Series Flagship', 5], ['Galaxy S Series Camera & AI Phone', 4]] },
-  { n: 'z fold|z flip|fold|flip|foldable',                         w: 10, variants: [['Samsung Galaxy Z Fold & Z Flip', 5], ['Live Demo of Galaxy Z Series', 4]] },
-  { n: 'galaxy a|a series|5g|amoled',                              w: 10, variants: [['Samsung Galaxy A Series 5G', 5], ['Galaxy A Series Display & Camera', 4]] },
-  { n: 'galaxy m|galaxy f|m series|f series|budget|battery',       w: 9,  variants: [['Samsung Galaxy M & F Series', 5], ['Value 5G Samsung Smartphone', 4]] },
-  { n: 'demo|sealed|emi|exchange|offers|accessories|data transfer', w: 9,  variants: [['Hands-On Live Demo & Sealed Stock', 5], ['Easy EMI, Exchange & Data Transfer', 5], ['Original Samsung Accessories', 4]] },
-];
-
-// Dedicated Local SEO Keywords covering Nicholson Road, Sadar Bazar & Ambala Cantt
+// Dedicated Local SEO Keywords covering Sadar Bazar, Nicholson Road & Ambala Cantt
 const SEO_KEYWORDS = [
   'best Samsung store in Ambala Cantt',
+  'Samsung SmartCafe Ambala Cantt',
   'Samsung Experience Store Ambala Cantt',
-  'Samsung mobile showroom on Nicholson Road Ambala',
-  'buy Samsung Galaxy phones in Sadar Bazar Ambala Cantt',
-  'official Samsung showroom near Bank of Maharashtra Ambala',
-  'Samsung Galaxy S series store in Ambala Cantt',
-  'Samsung Z Fold and Z Flip demo store in Ambala',
-  'Samsung Galaxy A series 5G shop in Ambala Cantt',
-  'genuine Samsung smartphones in Sadar Bazar Ambala 133001',
-  'Samsung SmartCafe on Nicholson Road Ambala Cantt',
-  'best place to buy Samsung phones in Ambala Haryana',
-  'Samsung mobile exchange and EMI store in Ambala Cantt',
-  'original Samsung mobile accessories in Sadar Bazar Ambala',
-  'exclusive Samsung mobile showroom in Ambala Cantt',
-  'top rated Samsung store in Ambala Cantonment',
+  'top selling Samsung showroom in Sadar Bazar Ambala',
+  'official Samsung showroom on Nicholson Road Ambala',
+  'buy Samsung Galaxy S26 and Z Fold in Ambala Cantt',
+  'Samsung Galaxy A series store in Sadar Bazar Ambala',
+  'Samsung Galaxy Watch Ultra and Buds4 in Ambala Cantt',
+  'Samsung Galaxy Tab S and Galaxy Book6 in Ambala',
+  'original Samsung charger and accessories in Ambala Cantt',
+  'Samsung EMI and exchange offers in Ambala Cantt',
+  'genuine Samsung products near Bank of Maharashtra Ambala',
+  'best Galaxy smartphone showroom in Ambala Cantonment',
+  'number one Samsung seller in Sadar Bazar Ambala Cantt',
+  'top rated Samsung SmartCafe in Ambala Haryana',
 ];
 
 const KEYWORD_PLACEMENTS = [
@@ -80,443 +72,477 @@ const KEYWORD_PLACEMENTS = [
   'wherever it blends most naturally into a sentence',
 ];
 
-// Topics: id, prompt text, aur check regex — 100% Samsung Mobile Selling ONLY
+/* =====================================================================
+   TOPICS (Used when "All" is selected — rotates across all 12 verified angles)
+   ===================================================================== */
 const TOPICS = {
-  location: {
-    id: 'location',
-    text: 'the prime Ambala Cantt showroom location: Shop No. 5499 on Nicholson Road opposite Bank of Maharashtra in Sadar Bazar, Ambala Cantt, Haryana 133001',
-    must: /ambala|ambala cantt|nicholson road|sadar bazar|bank of maharashtra|haryana|133001|location|showroom|store/i,
+  galaxy_s26_s: {
+    id: 'galaxy_s26_s',
+    text: 'flagship Samsung Galaxy S series (including the latest Galaxy S26 series) smartphones with live demo units and sealed official stock',
+    must: /galaxy s|s26|s series|ultra|flagship|smartphone|phone|samsung/i,
   },
-  galaxy_s_series: {
-    id: 'galaxy_s_series',
-    text: 'flagship Samsung Galaxy S Series smartphones: sharp camera, bright display, smooth Galaxy AI features and premium showroom buying experience',
-    must: /galaxy s|s series|ultra|flagship|camera|galaxy ai|samsung/i,
-  },
-  galaxy_z_foldables: {
-    id: 'galaxy_z_foldables',
-    text: 'Samsung Galaxy Z Fold and Z Flip foldables: exciting live hands-on testing of foldable screens, hinge feel and flagship styling right at the demo tables',
-    must: /z fold|z flip|fold|flip|foldable|hinge|demo|samsung/i,
+  galaxy_z_fold_flip: {
+    id: 'galaxy_z_fold_flip',
+    text: 'foldable Samsung Galaxy Z Fold and Galaxy Z Flip smartphones tested hands-on at live demo tables before buying',
+    must: /z fold|z flip|fold|flip|foldable|z series|hinge/i,
   },
   galaxy_a_series: {
     id: 'galaxy_a_series',
-    text: 'popular Samsung Galaxy A Series 5G phones: crisp AMOLED display, clean camera and reliable daily performance available in fresh colours and variants',
-    must: /galaxy a|a series|5g|amoled|display|camera|variant|samsung/i,
+    text: 'mid-range Samsung Galaxy A series smartphones with bright displays, smooth 5G performance and transparent official pricing',
+    must: /galaxy a|a series|mid-range|5g|smartphone|phone/i,
   },
-  galaxy_m_f_series: {
-    id: 'galaxy_m_f_series',
-    text: 'value-packed Samsung Galaxy M and F Series smartphones: strong battery life, smooth 5G speed and honest model comparisons for everyday and student buyers',
-    must: /m series|f series|galaxy m|galaxy f|battery|budget|value|5g|samsung/i,
+  watch_ring: {
+    id: 'watch_ring',
+    text: 'Samsung smartwatches (Galaxy Watch Ultra, Watch8/9, Watch7) and Galaxy Ring tested and paired cleanly in store',
+    must: /watch ultra|watch8|watch9|watch7|galaxy watch|watch|smartwatch|galaxy ring|ring|wearable/i,
   },
-  live_demo_experience: {
-    id: 'live_demo_experience',
-    text: 'hands-on Live Demo tables: try real working Samsung Galaxy phones side by side — testing camera zoom, display brightness and hand feel before deciding',
-    must: /demo|live demo|hands-on|hands on|try|test|testing|display|table|feel|experience/i,
+  galaxy_buds4: {
+    id: 'galaxy_buds4',
+    text: 'Samsung wireless earbuds (Galaxy Buds4 and Galaxy Buds4 Pro) with crisp sound, active noise cancellation and authentic sealed warranty',
+    must: /buds4|buds4 pro|galaxy buds|buds|earbuds|audio|sound/i,
   },
-  original_accessories: {
-    id: 'original_accessories',
-    text: 'original Samsung mobile accessories: genuine fast chargers, official protective covers, cases and Galaxy audio accessories available alongside new phones',
-    must: /accessories|accessory|charger|cover|covers|case|cases|original|genuine|buds|watch/i,
+  galaxy_tabs: {
+    id: 'galaxy_tabs',
+    text: 'Samsung Galaxy Tab S and Tab A series tablets with smooth displays for work, study and entertainment',
+    must: /tab s|tab a|galaxy tab|tablet|tablets|s pen/i,
+  },
+  galaxy_books: {
+    id: 'galaxy_books',
+    text: 'Samsung Galaxy Book4 and Galaxy Book6 series laptops with sleek lightweight builds and smooth Galaxy ecosystem sync',
+    must: /book4|book6|galaxy book|laptop|laptops|book/i,
+  },
+  mobile_accessories: {
+    id: 'mobile_accessories',
+    text: 'original Samsung mobile accessories including genuine chargers, cables, cases, covers and screen protectors',
+    must: /charger|chargers|cable|cables|case|cases|cover|covers|screen protector|accessories|accessory|original/i,
+  },
+  live_demo: {
+    id: 'live_demo',
+    text: 'hands-on live demo units across Galaxy smartphones, wearables, tablets and Galaxy Books so buyers can test before deciding',
+    must: /demo|live demo|hands-on|try|tried|test|tested|display table/i,
   },
   emi_exchange: {
     id: 'emi_exchange',
-    text: 'smooth EMI financing and old-phone exchange: transparent exchange value on an old smartphone and quick zero-stress EMI upgrade process',
-    must: /emi|exchange|upgrade|finance|trade-in|old phone|easy|smooth/i,
+    text: 'easy EMI options and fair old-device exchange offers with quick, transparent billing',
+    must: /emi|exchange|trade-in|old phone|upgrade|finance|offer/i,
   },
-  deals_offers: {
-    id: 'deals_offers',
-    text: 'official Samsung store deals and offers: helpful explanation of ongoing brand offers, instant bank cashback and genuine value without hidden catches (no exact rupee/percent figures)',
-    must: /deal|deals|offer|offers|cashback|value|price|pricing|fair|saving/i,
+  staff_setup: {
+    id: 'staff_setup',
+    text: 'knowledgeable, polite showroom staff who help with honest comparisons, sealed-box verification, free data transfer and quick setup',
+    must: /staff|team|setup|data transfer|polite|helpful|guidance|sealed|warranty|bill/i,
   },
-  genuine_sealed_stock: {
-    id: 'genuine_sealed_stock',
-    text: '100% genuine sealed-box Samsung stock: peace of mind buying from an official Samsung Experience Store (SmartCafe) with proper GST invoice and official brand warranty',
-    must: /genuine|sealed|official|authentic|original|gst|bill|invoice|warranty|smartcafe|experience store/i,
-  },
-  helpful_staff_setup: {
-    id: 'helpful_staff_setup',
-    text: 'knowledgeable Samsung advisors and full data-transfer setup: patient guidance comparing Galaxy models plus helping set up the new phone and transfer WhatsApp/contacts smoothly',
-    must: /staff|team|advisor|polite|helpful|patient|explain|setup|data transfer|transfer|guide|guidance/i,
-  },
-  repeat_trust: {
-    id: 'repeat_trust',
-    text: 'trusted exclusive Samsung showroom in Ambala Cantt: clean bright showroom atmosphere that families trust whenever upgrading to a new Samsung phone',
-    must: /again|family|regular|trust|trusted|recommend|upgrade|clean|bright|showroom/i,
+  best_seller_ambala: {
+    id: 'best_seller_ambala',
+    text: 'being the top-selling, most trusted official Samsung showroom in Sadar Bazar / Ambala Cantt (Shop No. 5499, Nicholson Road opposite Bank of Maharashtra)',
+    must: /ambala|ambala cantt|sadar bazar|nicholson road|best seller|top selling|trusted|official|showroom/i,
   },
 };
 
-// Specific chips ONLY ("All" intentionally omitted here so "All" rotates all 12 topics via chooseTopic!)
+const ALL_TOPICS = Object.keys(TOPICS);
+
+/* =====================================================================
+   STRICT 12 SPECIFIC CHIPS (100% EXACT MATCH WITH page.js)
+   NOTE: "All" is intentionally omitted here so "All" rotates across
+   ALL 12 verified TOPICS above!
+   ===================================================================== */
 const CHIPS = {
-  'Galaxy S Series': {
-    id: 'chip_s_series',
-    text: 'flagship Samsung Galaxy S Series smartphones tested and bought at the official Samsung Experience Store',
-    must: /galaxy s|s series|ultra|flagship|camera|galaxy ai/i,
-    forbid: /z fold|z flip|foldable|m series|f series|repair|service center/i,
-    strictRule: 'Focus strictly on buying a Samsung Galaxy S Series flagship smartphone (camera, display, Galaxy AI, showroom buying experience). Do NOT mention Z Fold/Flip, M/F series, or repairs.',
+  'Galaxy S26 & S Series': {
+    id: 'chip_s26_series',
+    text: 'flagship Samsung Galaxy S series smartphones (including the latest Galaxy S26 series) with live demo units and genuine sealed stock',
+    must: /galaxy s|s26|s series|ultra|flagship|camera|smartphone/i,
+    forbid: /z fold|z flip|foldable|galaxy book|laptop|tab s|tab a|tablet|watch ultra|watch8|watch9|watch7|buds4|galaxy ring/i,
+    strictRule:
+      'Write STRICTLY about Samsung Galaxy S Series (including Galaxy S26 series) smartphones ONLY. Never mention Z Fold/Flip, Watches, Buds, Ring, Tablets, or Galaxy Books.',
     personas: [
-      'a tech-savvy buyer in Ambala Cantt who upgraded to a Samsung Galaxy S Series flagship phone here and loved testing the camera and Galaxy AI features live',
-      'a working professional in Ambala who bought a sealed-box Galaxy S Series smartphone from this official Samsung showroom',
+      'a flagship buyer in Ambala Cantt who upgraded to the Samsung Galaxy S26 / S series after trying the live demo unit at Samsung SmartCafe',
+      'a working professional from Sadar Bazar Ambala thrilled with the camera, speed and sealed official handover of their new Galaxy S26 series phone',
     ],
     buyerLines: [
-      'You upgraded to a Samsung Galaxy S Series flagship phone here.',
-      'You compared Galaxy S Series variants live on the demo table before buying.',
+      'You bought a Samsung Galaxy S26 / S series flagship smartphone here.',
+      'You tested the Galaxy S26 series live demo unit before picking up your sealed box.',
     ],
     openers: [
-      'start with how crisp the Galaxy S Series camera and display looked during the live showroom demo',
-      'start with the peace of mind of picking up a sealed flagship Galaxy S Series phone from an official Samsung store',
-      'start with how patiently the advisor walked through Galaxy S Series AI features and storage variants',
-      'start casually with how excited you felt upgrading to a flagship Galaxy S Series phone in Ambala Cantt',
-      'start directly with your honest take on the Galaxy S Series buying experience here',
+      'open directly with how sharp the Galaxy S26 series camera and display looked on the live demo table',
+      'open with picking up a sealed Galaxy S26 series flagship from Ambala Cantt’s top-selling Samsung store',
+      'open by appreciating how clearly the staff walked through Galaxy S series features without any rush',
+      'open casually with how happy you are after upgrading to the latest Galaxy S series in Sadar Bazar',
+      'open straight with your honest verdict on why this showroom is the safest place for a flagship Samsung S series phone',
     ],
     middleFlows: [
-      'highlight the hands-on camera test, genuine sealed-box handover, official GST invoice and smooth phone data transfer',
+      'highlight the hands-on demo experience, genuine sealed stock with official warranty and smooth free data transfer',
+      'mention the flagship performance, transparent billing and polite guidance from the Nicholson Road team',
     ],
     seoKeywords: [
-      'Samsung Galaxy S series store in Ambala Cantt',
-      'Samsung Experience Store Ambala Cantt',
-      'best Samsung store in Ambala Cantt',
+      'buy Samsung Galaxy S26 and Z Fold in Ambala Cantt',
+      'Samsung SmartCafe Ambala Cantt',
+      'top selling Samsung showroom in Sadar Bazar Ambala',
     ],
   },
+
   'Z Fold & Flip': {
     id: 'chip_z_series',
-    text: 'Samsung Galaxy Z Fold and Z Flip foldable smartphones experienced live and bought with full official assurance',
-    must: /z fold|z flip|fold|flip|foldable/i,
-    forbid: /a series|m series|f series|repair|service center/i,
-    strictRule: 'Focus strictly on Samsung Galaxy Z Fold and Z Flip foldable smartphones (live hands-on demo, hinge & screen feel, official store purchase). Do NOT mention A/M/F series or repairs.',
+    text: 'foldable Samsung Galaxy Z Fold and Galaxy Z Flip smartphones with live demo units',
+    must: /z fold|z flip|fold|flip|foldable|z series|hinge/i,
+    forbid: /s26|galaxy a|a series|galaxy book|laptop|tab s|tab a|tablet|watch ultra|watch8|watch9|watch7|buds4|galaxy ring/i,
+    strictRule:
+      'Write STRICTLY about Samsung Galaxy Z Fold and Galaxy Z Flip foldable smartphones ONLY. Never mention Galaxy S26, Galaxy A, Watches, Buds, Ring, Tablets, or Galaxy Books.',
     personas: [
-      'a gadget enthusiast in Ambala Cantt who tried the Galaxy Z Fold and Z Flip live at the demo counter before buying, thrilled by the premium foldable experience',
-      'a flagship buyer from Sadar Bazar Ambala who picked up a Galaxy Z Flip / Z Fold with official brand warranty',
+      'a tech enthusiast in Ambala Cantt who tested Galaxy Z Fold and Z Flip live in store before upgrading at Samsung SmartCafe',
+      'a business owner from Ambala thrilled with the hinge feel, multitasking screen and official warranty on their new Galaxy Z Fold / Z Flip',
     ],
     buyerLines: [
-      'You tested and bought a Samsung Galaxy Z Fold / Z Flip foldable phone here.',
-      'You experienced the Galaxy Z Series demo units right on the showroom table.',
+      'You tried and bought a Samsung Galaxy Z Fold / Z Flip foldable smartphone here.',
+      'You tested the foldable hinge and flex screen on the live demo unit at the store.',
     ],
     openers: [
-      'start with trying the Galaxy Z Fold and Z Flip live right on the showroom display table',
-      'start with how reassuring it felt buying a foldable Galaxy Z phone directly from an official Samsung store',
-      'start with how clearly the staff demonstrated the foldable screen and multitasking features',
-      'start casually with finally getting your hands on a Samsung Galaxy Z Flip or Z Fold in Ambala Cantt',
-      'start with a plain compliment on having live Z Fold and Z Flip demo units ready to test',
+      'open with how solid and smooth the Galaxy Z Fold / Z Flip hinge felt when trying the live demo unit',
+      'open with why testing a foldable phone in person at Ambala’s official Samsung SmartCafe made the decision easy',
+      'open by praising how patiently the staff showed multitasking and camera flex features on the Z series',
+      'open casually with upgrading to a head-turning Galaxy Z Fold or Z Flip right in Sadar Bazar',
+      'open directly with your honest take on buying an authentic sealed Galaxy Z series foldable here',
     ],
     middleFlows: [
-      'mention how helpful testing the real foldable hinge and cover screen was before choosing the right colour and storage variant',
+      'highlight the hands-on foldable demo, sealed genuine box and smooth setup with official Samsung warranty',
+      'mention having ready stock and knowledgeable guidance at Ambala Cantt’s best-selling Samsung store',
     ],
     seoKeywords: [
-      'Samsung Z Fold and Z Flip demo store in Ambala',
+      'buy Samsung Galaxy S26 and Z Fold in Ambala Cantt',
       'Samsung Experience Store Ambala Cantt',
-      'exclusive Samsung mobile showroom in Ambala Cantt',
+      'best Samsung store in Ambala Cantt',
     ],
   },
+
   'Galaxy A Series': {
     id: 'chip_a_series',
-    text: 'Samsung Galaxy A Series 5G smartphones with bright AMOLED displays, great cameras and all colour options in stock',
-    must: /galaxy a|a series|5g|amoled/i,
-    forbid: /z fold|z flip|foldable|repair|service center/i,
-    strictRule: 'Focus strictly on buying a Samsung Galaxy A Series 5G smartphone. Do NOT mention Z Fold/Flip or repairs.',
+    text: 'mid-range Samsung Galaxy A series smartphones with bright displays, smooth performance and live demo units',
+    must: /galaxy a|a series|mid-range|5g|smartphone|phone/i,
+    forbid: /s26|z fold|z flip|foldable|galaxy book|laptop|tab s|tab a|tablet|watch ultra|watch8|watch9|watch7|buds4|galaxy ring/i,
+    strictRule:
+      'Write STRICTLY about Samsung Galaxy A Series mid-range smartphones ONLY. Never mention Galaxy S26, Z Fold/Flip, Watches, Buds, Ring, Tablets, or Galaxy Books.',
     personas: [
-      'a family buyer in Ambala Cantt who picked up a Samsung Galaxy A Series 5G phone after comparing displays and cameras live',
-      'a local shopper from Sadar Bazar who got a fresh Galaxy A Series smartphone with smooth data transfer',
+      'a family shopper in Ambala Cantt who bought a Samsung Galaxy A series phone after comparing models on the live demo table',
+      'a local resident from Sadar Bazar happy with the transparent pricing and honest advice on Galaxy A series models',
     ],
     buyerLines: [
-      'You bought a Samsung Galaxy A Series 5G smartphone here.',
-      'You compared Galaxy A Series colours and RAM variants at the counter.',
+      'You bought a Samsung Galaxy A series smartphone here.',
+      'You compared Galaxy A series displays and cameras side by side on the demo counter.',
     ],
     openers: [
-      'start with comparing the bright AMOLED display and camera of Galaxy A Series phones side by side',
-      'start with finding the exact Galaxy A Series colour and storage variant ready in sealed stock',
-      'start with how smoothly the staff helped choose the right Galaxy A Series 5G phone for family use',
-      'start casually with how quick and pleasant buying a new Galaxy A Series phone felt here',
-      'start with your honest verdict on the Galaxy A Series stock and showroom support',
+      'open with how easy comparing Galaxy A series models side by side on the live demo table felt',
+      'open with finding the exact Galaxy A series colour and storage variant ready in sealed stock',
+      'open by appreciating the honest, no-pressure guidance while picking a daily-use Galaxy A phone',
+      'open casually with how happy your family member is with their new Samsung Galaxy A series smartphone',
+      'open directly with why this top-selling showroom in Sadar Bazar is the best spot for Galaxy A phones',
     ],
     middleFlows: [
-      'highlight the smooth side-by-side comparison, official sealed box, quick billing and helpful data transfer onto the new Galaxy A Series phone',
+      'highlight the bright screen, reliable battery, official brand warranty and quick free data transfer',
+      'mention transparent pricing and warm, helpful counter service on Nicholson Road',
     ],
     seoKeywords: [
-      'Samsung Galaxy A series 5G shop in Ambala Cantt',
-      'buy Samsung Galaxy phones in Sadar Bazar Ambala Cantt',
-      'Samsung Experience Store Ambala Cantt',
+      'Samsung Galaxy A series store in Sadar Bazar Ambala',
+      'best Galaxy smartphone showroom in Ambala Cantonment',
+      'Samsung SmartCafe Ambala Cantt',
     ],
   },
-  'Live Demo': {
-    id: 'chip_live_demo',
-    text: 'clean, bright Live Demo tables where buyers test working Samsung Galaxy phones before purchasing',
-    must: /demo|live demo|hands-on|hands on|try|test|testing|display|table|experience/i,
-    forbid: /repair|service center/i,
-    strictRule: 'Focus strictly on the Hands-On Live Demo Experience inside the Samsung Experience Store. Do NOT mention repairs or service centers.',
+
+  'Watch & Ring': {
+    id: 'chip_watch_ring',
+    text: 'Samsung smartwatches (Galaxy Watch Ultra, Watch8/9, Watch7) and Galaxy Ring',
+    must: /watch ultra|watch8|watch9|watch7|galaxy watch|watch|smartwatch|galaxy ring|ring|wearable/i,
+    forbid: /s26|z fold|z flip|galaxy a|galaxy book|laptop|tab s|tab a|tablet|buds4|earbuds/i,
+    strictRule:
+      'Write STRICTLY about Samsung Smartwatches (Galaxy Watch Ultra, Watch8/9, Watch7) and Galaxy Ring ONLY. Never mention Galaxy phones, Buds4, Tablets, or Galaxy Books.',
     personas: [
-      'a careful phone buyer in Ambala Cantt who loved actually holding and testing Samsung Galaxy models on the live demo tables before deciding',
-      'a visitor on Nicholson Road impressed by the clean, organized Galaxy display tables and zero rush',
+      'a fitness-focused buyer in Ambala Cantt who tried on Galaxy Watch Ultra / Watch8/9 / Watch7 and Galaxy Ring before picking the right fit',
+      'a Samsung fan from Sadar Bazar thrilled with how neatly the showroom staff paired their new Galaxy Watch or Galaxy Ring',
     ],
     buyerLines: [
-      'You tested multiple Samsung Galaxy models hands-on at the live demo tables before buying.',
+      'You bought a Samsung Galaxy Watch (Watch Ultra / Watch8/9 / Watch7) or Galaxy Ring here.',
+      'You checked smartwatch dial sizes and Galaxy Ring comfort right at the showroom.',
     ],
     openers: [
-      'start with how helpful it was to actually test camera zoom and screen clarity on live demo phones',
-      'start with the clean, well-lit Galaxy display tables where every major Samsung model was ready to try',
-      'start with making a confident buying decision only because of the hands-on live demo setup',
-      'start casually with how different trying real working phones feels compared to guessing online',
-      'start directly with praising the neat showroom demo experience on Nicholson Road',
+      'open with trying the Galaxy Watch Ultra / Watch8/9 / Watch7 on your wrist in store before deciding',
+      'open with how sleek and comfortable the Galaxy Ring felt when checking sizes at the counter',
+      'open by thanking the staff for pairing your new Galaxy Watch and setting up health tracking right away',
+      'open casually with picking up an original sealed Samsung smartwatch from Ambala Cantt’s best-selling showroom',
+      'open straight with why checking Galaxy Watch and Ring sizing in person beats guessing online',
     ],
     middleFlows: [
-      'highlight how patiently the team let you compare size, weight, display and camera quality across Galaxy models without hurrying',
+      'highlight the genuine sealed packaging, accurate sizing help and clear walkthrough of fitness and smart features',
+      'mention the official Samsung warranty and polite showroom support on Nicholson Road',
     ],
     seoKeywords: [
-      'Samsung Experience Store Ambala Cantt',
-      'Samsung SmartCafe on Nicholson Road Ambala Cantt',
-      'exclusive Samsung mobile showroom in Ambala Cantt',
+      'Samsung Galaxy Watch Ultra and Buds4 in Ambala Cantt',
+      'Samsung SmartCafe Ambala Cantt',
+      'genuine Samsung products near Bank of Maharashtra Ambala',
     ],
   },
-  'Galaxy M & F Series': {
-    id: 'chip_m_f_series',
-    text: 'value-packed Samsung Galaxy M and F Series 5G smartphones with big batteries and honest showroom guidance',
-    must: /m series|f series|galaxy m|galaxy f|battery|budget|5g/i,
-    forbid: /z fold|z flip|foldable|ultra|repair|service center/i,
-    strictRule: 'Focus strictly on Samsung Galaxy M and F Series smartphones (value 5G phones, strong battery, honest guidance). Do NOT mention Z Fold/Flip, Ultra, or repairs.',
+
+  'Galaxy Buds4': {
+    id: 'chip_buds4',
+    text: 'Samsung wireless earbuds (Galaxy Buds4 and Galaxy Buds4 Pro) with crisp audio and active noise cancellation',
+    must: /buds4|buds4 pro|galaxy buds|buds|earbuds|audio|sound|noise cancellation/i,
+    forbid: /s26|z fold|z flip|galaxy a|galaxy book|laptop|tab s|tab a|tablet|watch ultra|watch8|watch9|watch7|galaxy ring/i,
+    strictRule:
+      'Write STRICTLY about Samsung Galaxy Buds4 and Galaxy Buds4 Pro wireless earbuds ONLY. Never mention Galaxy phones, Watches, Galaxy Ring, Tablets, or Galaxy Books.',
     personas: [
-      'a student or practical buyer in Ambala Cantt who bought a Samsung Galaxy M / F Series phone for its strong battery and reliable 5G performance',
-      'a parent picking up a budget-friendly Samsung Galaxy M / F Series smartphone in Sadar Bazar',
+      'a music and call-clarity lover in Ambala Cantt who picked up authentic Galaxy Buds4 / Buds4 Pro from Samsung SmartCafe',
+      'a daily commuter from Sadar Bazar relieved to buy 100% genuine Galaxy Buds4 Pro with official warranty instead of risking fakes',
     ],
     buyerLines: [
-      'You bought a Samsung Galaxy M / F Series smartphone here.',
-      'You compared value Samsung 5G phones with honest staff advice.',
+      'You bought Samsung Galaxy Buds4 / Buds4 Pro wireless earbuds here.',
     ],
     openers: [
-      'start with how honestly the staff guided you toward a big-battery Galaxy M or F Series phone without pushing pricier models',
-      'start with getting a genuine sealed Galaxy M or F Series 5G smartphone right in Sadar Bazar',
-      'start with how smooth buying an everyday value Samsung phone felt at an official Experience Store',
-      'start casually with how happy your family member was with the Galaxy M / F Series battery and display',
-      'start with a plain appreciative note on finding all budget Samsung models under one roof',
+      'open with how crisp the sound and active noise cancellation on your new Galaxy Buds4 / Buds4 Pro feel',
+      'open with the relief of buying 100% authentic sealed Galaxy Buds4 from an official Samsung store',
+      'open by appreciating how smoothly the staff paired and tested your Galaxy Buds4 Pro right at the counter',
+      'open casually with how comfortable the fit and clear the call audio on Galaxy Buds4 turned out',
+      'open directly with why Ambala Cantt’s official Samsung SmartCafe is the best place for original Galaxy Buds',
     ],
     middleFlows: [
-      'mention the honest model comparison, genuine brand warranty and quick setup support without any sales pressure',
+      'highlight the rich audio clarity, snug comfortable fit, sealed official box and instant pairing help',
+      'mention genuine brand warranty and quick billing at Sadar Bazar’s top Samsung showroom',
     ],
     seoKeywords: [
-      'best place to buy Samsung phones in Ambala Haryana',
-      'Samsung mobile showroom on Nicholson Road Ambala',
+      'Samsung Galaxy Watch Ultra and Buds4 in Ambala Cantt',
       'Samsung Experience Store Ambala Cantt',
+      'best Samsung store in Ambala Cantt',
     ],
   },
+
+  'Galaxy Tab S & A': {
+    id: 'chip_tabs',
+    text: 'Samsung Galaxy Tab S and Tab A series tablets for work, study and entertainment',
+    must: /tab s|tab a|galaxy tab|tablet|tablets|s pen/i,
+    forbid: /s26|z fold|z flip|galaxy a|galaxy book|book4|book6|laptop|watch ultra|watch8|watch9|watch7|buds4|galaxy ring/i,
+    strictRule:
+      'Write STRICTLY about Samsung Galaxy Tab S and Galaxy Tab A series tablets ONLY. Never mention Galaxy smartphones, Galaxy Books/laptops, Watches, Buds, or Galaxy Ring.',
+    personas: [
+      'a student or creator in Ambala Cantt who compared Galaxy Tab S and Tab A screens live before buying at Samsung SmartCafe',
+      'a parent from Sadar Bazar picking up a Galaxy Tab A / Tab S for family study and entertainment, grateful for honest staff guidance',
+    ],
+    buyerLines: [
+      'You bought a Samsung Galaxy Tab S / Tab A series tablet here.',
+      'You tested Galaxy Tab S and Tab A displays right at the showroom counter.',
+    ],
+    openers: [
+      'open with how crisp the display and smooth the note-taking felt on the Galaxy Tab S in store',
+      'open with how clearly the advisor compared Galaxy Tab S and Tab A models for study and work',
+      'open casually with picking up a sealed Galaxy Tab S or Tab A from Ambala Cantt’s top Samsung store',
+      'open by praising the hands-on comparison and quick initial tablet setup at the counter',
+      'open straight with how happy your family is with the new Samsung Galaxy Tablet from Nicholson Road',
+    ],
+    middleFlows: [
+      'highlight the vivid screen, smooth multitasking, authentic sealed warranty and friendly model recommendation',
+      'mention transparent pricing and effortless showroom handover in Sadar Bazar',
+    ],
+    seoKeywords: [
+      'Samsung Galaxy Tab S and Galaxy Book6 in Ambala',
+      'Samsung SmartCafe Ambala Cantt',
+      'top selling Samsung showroom in Sadar Bazar Ambala',
+    ],
+  },
+
+  'Galaxy Book4 & 6': {
+    id: 'chip_books',
+    text: 'Samsung Galaxy Book4 and Galaxy Book6 series laptops with sleek lightweight design and crisp displays',
+    must: /book4|book6|galaxy book|laptop|laptops/i,
+    forbid: /s26|z fold|z flip|galaxy a|tab s|tab a|tablet|watch ultra|watch8|watch9|watch7|buds4|galaxy ring/i,
+    strictRule:
+      'Write STRICTLY about Samsung Galaxy Book4 and Galaxy Book6 series laptops ONLY. Never mention Galaxy phones, Tablets, Watches, Buds, or Galaxy Ring.',
+    personas: [
+      'a working professional or student in Ambala Cantt who bought a sleek Samsung Galaxy Book4 / Galaxy Book6 laptop from Samsung SmartCafe',
+      'a laptop buyer from Ambala impressed by the lightweight build, bright display and smooth showroom demo of the Galaxy Book6 series',
+    ],
+    buyerLines: [
+      'You bought a Samsung Galaxy Book4 / Galaxy Book6 series laptop here.',
+      'You checked the build, keyboard and display of Galaxy Book4 and Book6 laptops in store.',
+    ],
+    openers: [
+      'open with how feather-light and premium the Samsung Galaxy Book6 / Book4 laptop felt the moment you held it',
+      'open with how clearly the showroom team explained Galaxy Book4 and Book6 specs and ecosystem features',
+      'open casually with upgrading your work setup to a sealed Galaxy Book6 series laptop in Ambala Cantt',
+      'open by appreciating the live display and keyboard check right inside Sadar Bazar’s official Samsung store',
+      'open straight with why buying a Galaxy Book laptop from Ambala’s top-selling SmartCafe gives full peace of mind',
+    ],
+    middleFlows: [
+      'highlight the slim metal build, crisp screen, genuine sealed stock with official warranty and smooth first-time setup',
+      'mention honest guidance without pushing unnecessary upgrades and clean billing on Nicholson Road',
+    ],
+    seoKeywords: [
+      'Samsung Galaxy Tab S and Galaxy Book6 in Ambala',
+      'Samsung Experience Store Ambala Cantt',
+      'official Samsung showroom on Nicholson Road Ambala',
+    ],
+  },
+
   'Original Accessories': {
     id: 'chip_accessories',
-    text: 'genuine original Samsung mobile accessories including fast chargers, official cases, covers and Galaxy audio accessories',
-    must: /accessories|accessory|charger|cover|covers|case|cases|original|genuine|buds|watch/i,
-    forbid: /repair|service center|fridge|washing machine/i,
-    strictRule: 'Focus strictly on Original Samsung Mobile Accessories (genuine chargers, official covers, cases, Galaxy audio/wearables). Do NOT mention repairs or appliances.',
+    text: 'original Samsung mobile accessories including genuine chargers, cables, cases, covers and screen protectors',
+    must: /charger|chargers|cable|cables|case|cases|cover|covers|screen protector|accessories|accessory|original/i,
+    forbid: /book4|book6|laptop|watch ultra|watch8|watch9|watch7|buds4|galaxy ring/i,
+    strictRule:
+      'Write STRICTLY about Original Samsung Mobile Accessories (chargers, cables, cases, covers, screen protectors) ONLY. Never mention Galaxy Books/laptops, Watches, Buds, or Ring.',
     personas: [
-      'a Samsung phone owner in Ambala Cantt relieved to get a 100% original Samsung fast charger and official case instead of duplicate market accessories',
-      'a shopper in Sadar Bazar picking up genuine Samsung accessories right alongside a new phone',
+      'a Samsung user in Ambala Cantt relieved to get an original Samsung charger, cable, case and screen protector instead of market duplicates',
+      'a shopper in Sadar Bazar impressed by the genuine wall of official Samsung covers and neat screen protector fitting',
     ],
     buyerLines: [
-      'You bought original Samsung mobile accessories (fast charger / official case) here.',
+      'You bought original Samsung mobile accessories (charger, cable, case, cover or screen protector) here.',
     ],
     openers: [
-      'start with the relief of getting a 100% genuine Samsung charger and official cover instead of risky duplicates',
-      'start with the neat wall display of original Samsung cases and accessories inside the showroom',
-      'start casually with picking up an original fast adapter and protective cover for your Galaxy phone',
-      'start with how well the official Samsung case fit your phone right at the counter',
-      'start directly with why buying authentic Samsung accessories here saves headache later',
+      'open with the relief of getting a 100% original Samsung charger and cable instead of risky market copies',
+      'open with how cleanly the staff fitted a genuine screen protector and snug official cover right at the counter',
+      'open casually with stopping by Nicholson Road to pick up authentic Samsung cases, covers and fast chargers',
+      'open with how durable and well-finished original Samsung mobile accessories feel in daily use',
+      'open directly with why buying authentic chargers, cables and covers from an official SmartCafe protects your phone',
     ],
     middleFlows: [
-      'mention the sealed authentic packaging, proper fitting check at the counter and genuine Samsung build quality',
+      'highlight the sealed authentic packaging, proper fitting check at the counter and genuine fast-charging reliability',
+      'mention polite, quick counter service and official GST billing in Sadar Bazar',
     ],
     seoKeywords: [
-      'original Samsung mobile accessories in Sadar Bazar Ambala',
-      'Samsung Experience Store Ambala Cantt',
-      'best Samsung store in Ambala Cantt',
+      'original Samsung charger and accessories in Ambala Cantt',
+      'genuine Samsung products near Bank of Maharashtra Ambala',
+      'Samsung SmartCafe Ambala Cantt',
     ],
   },
-  'Easy EMI & Exchange': {
+
+  'Live Demo': {
+    id: 'chip_live_demo',
+    text: 'hands-on live demo units across Galaxy smartphones, wearables, tablets and Galaxy Books before making a purchase',
+    must: /demo|live demo|hands-on|try|tried|test|tested|display/i,
+    forbid: /repair|service center/i,
+    strictRule:
+      'Focus strictly on testing Live Demo Units inside the showroom across Galaxy smartphones, wearables, tablets or Galaxy Books. Never mention TVs or home appliances.',
+    personas: [
+      'a careful buyer in Ambala Cantt who loved testing the live demo units hands-on before finalizing their Samsung device',
+      'a first-time visitor on Nicholson Road impressed by the neat, working display tables and unhurried product demos',
+    ],
+    buyerLines: [
+      'You tested the live demo units at Samsung SmartCafe Ambala Cantt before buying.',
+    ],
+    openers: [
+      'open with how helpful testing live demo units in person felt before spending your money',
+      'open with how clean and well-maintained every Galaxy demo table looked inside the Nicholson Road showroom',
+      'open casually with being able to compare cameras, screens and build quality hands-on without any rush',
+      'open by thanking the staff for letting you try live demos patiently and answering every question',
+      'open straight with why live hands-on demos make this Ambala Cantt SmartCafe way better than blind online buying',
+    ],
+    middleFlows: [
+      'highlight comparing Galaxy models side by side on working demo stands with zero sales pressure',
+      'mention the bright flagship showroom layout and knowledgeable demo walkthrough',
+    ],
+    seoKeywords: [
+      'Samsung Experience Store Ambala Cantt',
+      'Samsung SmartCafe Ambala Cantt',
+      'official Samsung showroom on Nicholson Road Ambala',
+    ],
+  },
+
+  'EMI & Exchange': {
     id: 'chip_emi_exchange',
-    text: 'transparent old-phone exchange evaluation and smooth, fast EMI financing for upgrading to a new Samsung phone',
-    must: /emi|exchange|upgrade|finance|trade-in|old phone/i,
+    text: 'easy EMI options and transparent old-device exchange offers with quick billing',
+    must: /emi|exchange|trade-in|old phone|old device|upgrade|finance|bonus/i,
     forbid: /repair|service center/i,
-    strictRule: 'Focus strictly on Easy EMI Financing and Old-Phone Exchange for buying a new Samsung smartphone. Do NOT mention repairs.',
+    strictRule:
+      'Focus strictly on Easy EMI options and Old-Device Exchange Offers on Samsung Galaxy devices (NEVER invent exact rupee amounts or fake percentages). Never mention TVs or home appliances.',
     personas: [
-      'a buyer in Ambala Cantt who exchanged their old smartphone and upgraded smoothly on EMI at the Samsung Experience Store',
-      'a salaried customer from Ambala happy with the quick, transparent EMI paperwork and fair exchange value',
+      'a buyer in Ambala Cantt who traded in their old phone at a fair exchange value and upgraded smoothly on easy EMI',
+      'a salaried shopper from Sadar Bazar happy with the fast, clear EMI paperwork and zero hidden surprises',
     ],
     buyerLines: [
-      'You exchanged your old phone and upgraded to a new Samsung smartphone on EMI here.',
+      'You used their old-device Exchange Offer and easy EMI plan to upgrade to a new Samsung Galaxy device.',
     ],
     openers: [
-      'start with how smooth and transparent the old-phone exchange valuation felt at the counter',
-      'start with upgrading to a new Samsung Galaxy phone on easy EMI without confusing paperwork',
-      'start casually with how fast the EMI approval and exchange process wrapped up in one visit',
-      'start with the staff clearly explaining every EMI option before billing',
-      'start with how pocket-friendly the upgrade felt thanks to fair exchange value',
+      'open with how fair and transparent the old-phone exchange valuation felt right at the counter',
+      'open with upgrading to a new Samsung Galaxy device on easy EMI without messy paperwork',
+      'open casually with how quickly the exchange check and EMI approval wrapped up in a single visit',
+      'open with the staff explaining every EMI option clearly before generating the final bill',
+      'open directly with how smooth and pocket-friendly the Samsung upgrade felt here',
     ],
     middleFlows: [
-      'highlight the quick paperwork, honest exchange check and smooth transition from old phone to new Samsung Galaxy',
+      'highlight honest exchange pricing, fast finance approval and genuine sealed-box handover',
+      'mention why Ambala Cantt’s best-selling Samsung store makes upgrading effortless',
     ],
     seoKeywords: [
-      'Samsung mobile exchange and EMI store in Ambala Cantt',
-      'Samsung Experience Store Ambala Cantt',
-      'best place to buy Samsung phones in Ambala Haryana',
-    ],
-  },
-  'Deals & Offers': {
-    id: 'chip_deals',
-    text: 'genuine official Samsung store offers, bank cashback and fair pricing on new Galaxy smartphones',
-    must: /deal|deals|offer|offers|cashback|price|pricing|value|fair/i,
-    forbid: /repair|service center/i,
-    strictRule: 'Focus strictly on Official Samsung Store Deals, Bank Cashback and Fair Pricing (NEVER mention exact rupee amounts or fake discount percentages). Do NOT mention repairs.',
-    personas: [
-      'a smart shopper in Ambala Cantt who compared online prices and still got a better official deal with bank cashback right at the showroom',
-      'a family buyer happy with the transparent pricing and genuine Samsung offers explained clearly by staff',
-    ],
-    buyerLines: [
-      'You got a great official store deal and cashback offer on a new Samsung phone here.',
-    ],
-    openers: [
-      'start with being pleasantly surprised by the official store offers and bank cashback available here',
-      'start with how transparent the billing and Samsung deals were compared to shopping online',
-      'start casually with getting solid value and a genuine sealed phone right in Sadar Bazar',
-      'start with the advisor proactively checking all eligible bank offers before billing',
-      'start with your honest verdict on the fair pricing and deals at this Samsung showroom',
-    ],
-    middleFlows: [
-      'mention how refreshing it felt to get official brand deals, instant showroom handover and zero hidden charges',
-    ],
-    seoKeywords: [
+      'Samsung EMI and exchange offers in Ambala Cantt',
+      'Samsung SmartCafe Ambala Cantt',
       'best Samsung store in Ambala Cantt',
-      'buy Samsung Galaxy phones in Sadar Bazar Ambala Cantt',
-      'Samsung Experience Store Ambala Cantt',
     ],
   },
-  'Sealed Stock': {
-    id: 'chip_genuine_stock',
-    text: '100% authentic sealed-box Samsung phones with official GST invoice and complete brand warranty',
-    must: /genuine|sealed|official|authentic|original|gst|bill|invoice|warranty|smartcafe/i,
-    forbid: /repair|service center/i,
-    strictRule: 'Focus strictly on 100% Genuine Sealed-Box Samsung Stock, Official Showroom trust, GST billing and brand warranty. Do NOT mention repairs.',
-    personas: [
-      'a cautious buyer in Ambala Cantt who prefers an official Samsung Experience Store so there is zero doubt about sealed stock and warranty',
-      'a family customer happy with the fresh sealed-box unboxing and official GST invoice on Nicholson Road',
-    ],
-    buyerLines: [
-      'You bought a genuine sealed-box Samsung smartphone with official GST bill and warranty here.',
-    ],
-    openers: [
-      'start with the peace of mind of unboxing a fresh sealed Samsung smartphone right in front of you',
-      'start with why buying from an exclusive official Samsung showroom beats taking chances elsewhere',
-      'start casually with getting an authentic sealed box, proper GST bill and official Samsung warranty',
-      'start with how reassuring it is to have an official Samsung SmartCafe right in Sadar Bazar',
-      'start directly with praising the 100% genuine stock and transparent invoicing here',
-    ],
-    middleFlows: [
-      'highlight the official Samsung SmartCafe credibility, fresh sealed packaging and clear warranty registration',
-    ],
-    seoKeywords: [
-      'genuine Samsung smartphones in Sadar Bazar Ambala 133001',
-      'official Samsung showroom near Bank of Maharashtra Ambala',
-      'Samsung SmartCafe on Nicholson Road Ambala Cantt',
-    ],
-  },
+
   'Staff & Setup': {
     id: 'chip_staff_setup',
-    text: 'polite, knowledgeable Samsung advisors who guide clearly and help with full phone setup and data transfer',
-    must: /staff|team|advisor|polite|helpful|patient|setup|data transfer|transfer|guide/i,
+    text: 'trained polite staff, sealed-box warranty verification, free data transfer and complete ready-to-use setup',
+    must: /staff|team|setup|data transfer|polite|helpful|guidance|sealed|warranty/i,
     forbid: /repair|service center/i,
-    strictRule: 'Focus strictly on Helpful, Polite Samsung Staff, Honest Guidance and Phone Setup / Data Transfer support. Do NOT mention repairs.',
+    strictRule:
+      'Focus strictly on the Trained Polite Staff, Honest Guidance, Sealed-Box Official Warranty and Free Data Transfer / Setup. Never mention TVs or home appliances.',
     personas: [
-      'a buyer in Ambala Cantt grateful that the staff calmly transferred all contacts, photos and WhatsApp data onto the new Samsung phone',
-      'a parent buying a new Samsung phone who appreciated the patient, pressure-free explanation of features',
+      'a family buyer in Ambala Cantt grateful that the staff patiently transferred all contacts, photos and apps for free onto their new Samsung device',
+      'a shopper on Nicholson Road impressed by the polite, knowledgeable advisors and official sealed-box handover',
     ],
     buyerLines: [
-      'The showroom staff helped you pick the right Samsung model and completed full data transfer.',
+      'You appreciated the polite staff, official sealed box and complete free data transfer & setup here.',
     ],
     openers: [
-      'start with how patiently the staff transferred all contacts and photos onto the new Samsung phone',
-      'start with the polite, knowledgeable Samsung advisors who answered every question without pushing',
-      'start casually with how easy the whole phone setup felt because the showroom team handled everything',
-      'start with appreciating how warmly the team greeted us and explained every Galaxy feature clearly',
-      'start directly with thanking the helpful showroom staff on Nicholson Road',
+      'open with thanking the staff for transferring all your photos, contacts and apps cleanly for free',
+      'open with how genuinely polite and well-trained the Samsung SmartCafe advisors felt',
+      'open casually with walking out with a fully set-up, ready-to-use Galaxy device and official GST bill',
+      'open by praising the honest, no-pressure comparisons that helped pick the exact right Samsung model',
+      'open directly with why great staff behaviour keeps customers coming back to this Sadar Bazar store',
     ],
     middleFlows: [
-      'highlight the respectful attitude, deep knowledge of Samsung models and complete ready-to-use setup before leaving the store',
+      'highlight opening the genuine sealed box in front of you, checking official warranty and finishing full setup patiently',
+      'mention the welcoming atmosphere that makes even first-time buyers feel completely comfortable',
     ],
     seoKeywords: [
-      'top rated Samsung store in Ambala Cantonment',
+      'official Samsung showroom on Nicholson Road Ambala',
       'Samsung Experience Store Ambala Cantt',
+      'top rated Samsung SmartCafe in Ambala Haryana',
+    ],
+  },
+
+  'Best Seller Ambala': {
+    id: 'chip_best_seller',
+    text: 'being the #1 top-selling, most trusted official Samsung showroom in Sadar Bazar / Ambala Cantt at Shop No. 5499, Nicholson Road opposite Bank of Maharashtra',
+    must: /ambala|ambala cantt|sadar bazar|nicholson road|best seller|top selling|number one|trusted|official|showroom/i,
+    forbid: /repair|service center/i,
+    strictRule:
+      'Focus strictly on this store being the best-selling, most trusted official Samsung showroom in Sadar Bazar / Ambala Cantt (Nicholson Road opposite Bank of Maharashtra) for Samsung Galaxy smartphones, wearables, tablets, laptops and original accessories. Never mention TVs or home appliances.',
+    personas: [
+      'a repeat Samsung buyer from Ambala Cantt who always chooses this top-selling Sadar Bazar showroom over anywhere else for genuine Galaxy devices',
+      'a local resident who visited Shop No. 5499 on Nicholson Road opposite Bank of Maharashtra after hearing they are the area’s #1 Samsung seller',
+    ],
+    buyerLines: [
+      'You visited Ambala Cantt’s best-selling official Samsung SmartCafe on Nicholson Road, Sadar Bazar.',
+    ],
+    openers: [
+      'open with why everyone in Ambala Cantt calls this Nicholson Road showroom the best-selling Samsung store in the area',
+      'open with the easy-to-spot Sadar Bazar location opposite Bank of Maharashtra and spotless flagship vibe',
+      'open casually with our family buying every Samsung phone, watch and accessory only from this trusted store',
+      'open with seeing firsthand why over 500 buyers rate this Ambala Cantt Samsung SmartCafe so highly',
+      'open directly with your honest verdict on the #1 official Samsung destination in Ambala Cantonment',
+    ],
+    middleFlows: [
+      'highlight genuine sealed Galaxy stock, ready availability of the latest launches and consistently warm service',
+      'mention how dependable this exclusive Samsung showroom is for anyone shopping in Ambala Cantt',
+    ],
+    seoKeywords: [
+      'number one Samsung seller in Sadar Bazar Ambala Cantt',
+      'top selling Samsung showroom in Sadar Bazar Ambala',
       'best Samsung store in Ambala Cantt',
-    ],
-  },
-  'Official Showroom': {
-    id: 'chip_showroom',
-    text: 'clean, bright exclusive Samsung Experience Store (SmartCafe) atmosphere dealing only in official Samsung phones',
-    must: /showroom|experience store|smartcafe|exclusive|official|clean|bright|ambience|atmosphere/i,
-    forbid: /repair|service center/i,
-    strictRule: 'Focus strictly on the Exclusive Official Samsung Showroom / SmartCafe Experience and clean flagship ambience. Do NOT mention repairs.',
-    personas: [
-      'a shopper in Ambala Cantt impressed by the neat, bright official Samsung Experience Store setup on Nicholson Road',
-    ],
-    buyerLines: [
-      'You visited the exclusive Samsung Experience Store (SmartCafe) in Ambala Cantt.',
-    ],
-    openers: [
-      'start with how bright, neat and welcoming this official Samsung Experience Store looks from the moment you walk in',
-      'start with loving having an exclusive Samsung-only showroom right in Sadar Bazar Ambala Cantt',
-      'start casually with how organized the SmartCafe layout and Galaxy counters felt during your visit',
-      'start with the flagship store vibe that makes choosing a new Samsung phone genuinely enjoyable',
-      'start with a plain compliment on the clean, well-maintained showroom ambience',
-    ],
-    middleFlows: [
-      'highlight having every Samsung Galaxy series neatly displayed under one exclusive roof with zero clutter',
-    ],
-    seoKeywords: [
-      'exclusive Samsung mobile showroom in Ambala Cantt',
-      'Samsung SmartCafe on Nicholson Road Ambala Cantt',
-      'Samsung Experience Store Ambala Cantt',
-    ],
-  },
-  'Sadar Bazar Ambala': {
-    id: 'chip_location',
-    text: 'easy-to-reach official Samsung store at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt',
-    must: /ambala|ambala cantt|nicholson road|sadar bazar|bank of maharashtra|location|reach/i,
-    forbid: /repair|service center/i,
-    strictRule: 'Focus strictly on the convenient Nicholson Road / Sadar Bazar Ambala Cantt location for buying Samsung phones. Do NOT mention repairs.',
-    personas: [
-      'a local resident from Ambala Cantt happy to have an official Samsung showroom right on Nicholson Road opposite Bank of Maharashtra',
-    ],
-    buyerLines: [
-      'You visited the showroom on Nicholson Road opposite Bank of Maharashtra in Sadar Bazar.',
-    ],
-    openers: [
-      'start with how easy it is to spot this Samsung showroom opposite Bank of Maharashtra on Nicholson Road',
-      'start with the convenience of having an official Samsung store right in Sadar Bazar Ambala Cantt',
-      'start casually with dropping by Nicholson Road in the evening since they stay open till 9 PM',
-      'start with how smooth shopping in Sadar Bazar felt at this clean Samsung Experience Store',
-      'start with a plain remark on why this Nicholson Road showroom is Ambala Cantt’s easiest stop for Samsung phones',
-    ],
-    middleFlows: [
-      'mention the central Sadar Bazar location, daily 10 AM to 9 PM timings and smooth in-store buying experience',
-    ],
-    seoKeywords: [
-      'Samsung mobile showroom on Nicholson Road Ambala',
-      'official Samsung showroom near Bank of Maharashtra Ambala',
-      'buy Samsung Galaxy phones in Sadar Bazar Ambala Cantt',
     ],
   },
 };
 
-const ALL_TOPICS = [
-  'location', 'galaxy_s_series', 'galaxy_z_foldables', 'galaxy_a_series',
-  'galaxy_m_f_series', 'live_demo_experience', 'original_accessories',
-  'emi_exchange', 'deals_offers', 'genuine_sealed_stock',
-  'helpful_staff_setup', 'repeat_trust',
-];
-
-const SUPPORTING_TOPICS = [
-  'location', 'genuine_sealed_stock', 'helpful_staff_setup', 'repeat_trust',
-];
-
-// Socio-Economic Class Matrix (Ambala Cantt, Sadar Bazar, Haryana families, professionals & students)
 const PERSONAS = [
-  { id: 'ambala_flagship_buyer', cls: 'upper', text: 'a working professional in Ambala Cantt who upgraded to a Samsung Galaxy S Series or Z Fold/Flip phone here, pleased with the live demo and smooth data transfer' },
+  { id: 'ambala_galaxy_fan', cls: 'upper', text: 'a Samsung Galaxy fan in Ambala Cantt who loves buying flagship phones, watches, buds and Galaxy Books from the area’s top-selling official SmartCafe' },
   { id: 'sadar_bazar_local', cls: 'mass', text: 'a local resident from Sadar Bazar / Ambala Cantt, speaks plain and natural, short sentences, a little loose grammar is fine' },
-  { id: 'family_a_series', cls: 'middle', text: 'a family shopper in Ambala buying a Samsung Galaxy A Series 5G phone for parents or home use, appreciative of the patient staff and sealed genuine stock' },
-  { id: 'student_value_buyer', cls: 'middle', text: 'a college student in Ambala Cantt picking up a value 5G Samsung Galaxy M / F Series phone or original charger, upbeat and genuine tone' },
-  { id: 'exchange_upgrader', cls: 'upper', text: 'a longtime Samsung fan from Ambala who exchanged an older Galaxy phone on easy EMI and loved the honest valuation' },
-  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense buyer, few words, says only what mattered about genuine stock, good deal and polite staff' },
+  { id: 'family_mobile_buyer', cls: 'middle', text: 'a family shopper in Ambala buying a Samsung smartphone, tablet or original charger, grateful for patient staff and sealed warranty' },
+  { id: 'student_tech_buyer', cls: 'middle', text: 'a college student in Ambala Cantt picking up a Galaxy Tab S/A, Galaxy Book4/6 or Galaxy Buds4, upbeat and genuine tone' },
+  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense buyer, few words, says only what mattered about genuine sealed stock, live demo and polite staff' },
 ];
 
 const WRITING_STYLES = [
@@ -527,67 +553,46 @@ const WRITING_STYLES = [
 ];
 
 const HINGLISH_LEVELS = [
-  'mostly Hindi words, only a few English words like Samsung, Galaxy, live demo, sealed box, EMI, exchange, original charger, data transfer, Ambala Cantt',
-  'half Hindi, half English words',
-  'Hindi grammar but many common English words mixed in',
+  'mostly Hindi words, only common Samsung/English product words in English',
+  'half Hindi, half English words naturally mixed',
+  'Hindi grammar with everyday English words mixed in',
 ];
 
-// 10 diverse opener angles so reviews NEVER repeat the same opening pattern
 const OPENERS = [
-  'start with how helpful the live demo tables were for checking Samsung camera and display quality hands-on',
-  'start with the peace of mind of buying a 100% sealed official Samsung phone with proper GST bill',
-  'start with how patiently the showroom advisor helped transfer all contacts and WhatsApp data',
-  'start with the smooth old-phone exchange and easy EMI upgrade experience',
-  'start with the bright, clean flagship vibe of this exclusive Samsung SmartCafe on Nicholson Road',
-  'start with trying out the Galaxy S Series or Z Fold / Z Flip display models right at the table',
-  'start with getting an official Samsung cashback offer that beat guessing online',
-  'start directly with your honest verdict on why this showroom is reliable for any Samsung Galaxy model',
-  'start casually in the middle of a thought about upgrading your family’s phone to a new Samsung 5G model',
-  'start with finding the exact Galaxy A, M or F Series colour variant ready in stock in Sadar Bazar',
-];
-
-const MIDDLE_FLOWS = [
-  'highlight having every Samsung Galaxy series — S, Z Fold/Flip, A, M and F — available with live hands-on demos under one roof',
-  'mention the 100% genuine sealed-box handover, proper GST invoice, official brand warranty and authentic Samsung accessories',
-  'describe the transparent old-phone exchange valuation, smooth EMI financing and official brand offers',
-  'talk about the polite Samsung advisors who compare features honestly and complete full data transfer before you leave',
+  'start with how helpful testing live demo units was before choosing your Galaxy device',
+  'start with why this Nicholson Road SmartCafe is easily the best-selling official Samsung store in Ambala Cantt',
+  'start with the peace of mind of opening a 100% genuine sealed Samsung box with official warranty',
+  'start with how patiently the trained staff compared models and handled free data transfer',
+  'start with the smooth EMI and old-device exchange offer experience',
+  'start with finding the full Samsung Galaxy lineup — phones, Watch, Buds, Tabs, Galaxy Books and original accessories — in one place',
+  'start with how crisp the camera or screen looked right on the showroom demo table',
+  'start directly with your honest verdict on why this Sadar Bazar showroom feels genuinely trustworthy',
+  'start casually in the middle of a thought about upgrading your Galaxy phone or wearable',
+  'start with how quick and polite the billing and setup experience felt opposite Bank of Maharashtra',
 ];
 
 const ENDINGS = [
-  'end with a small heartfelt thanks to the showroom team',
-  'end by recommending this official Samsung showroom to buyers in Ambala Cantt',
-  'end by saying your family will definitely return here for the next Samsung upgrade',
-  'just stop naturally after your last point, no wrap-up line',
+  'end with a short warm thanks to the Samsung SmartCafe team',
+  'end by recommending Ambala Cantt’s best-selling Samsung showroom to local buyers',
+  'end by saying your family will gladly return here for the next Galaxy upgrade',
+  'just stop naturally after your last point, no extra wrap-up line',
 ];
-
-const BUYER_LINES = [
-  'You bought a Samsung Galaxy S Series flagship phone after trying the live demo.',
-  'You picked up a Galaxy A Series 5G smartphone with full data transfer help.',
-  'You tested the Galaxy Z Fold / Z Flip demo units and bought a sealed Samsung phone.',
-  'You exchanged your old phone on easy EMI for a new Samsung Galaxy smartphone.',
-  'You picked up a Galaxy M / F Series phone along with an original Samsung fast charger.',
-];
-
-// Diverse openings across every concise 20–50 word tone sample
-const EXAMPLES = {
-  ENGLISH: [
-    'Testing the Galaxy Z Flip and S Series side by side on the live demo tables made choosing effortless at Samsung Experience Store Ambala Cantt.',
-    'Polite advisors, fair old-phone exchange and complete data transfer onto my new Galaxy A Series 5G phone made this Nicholson Road showroom worth every minute.',
-    'Peace of mind matters when buying a flagship phone, and getting a genuine sealed Samsung box with official cashback right opposite Bank of Maharashtra in Sadar Bazar felt super smooth.',
-  ],
-  HINGLISH: [
-    'live demo table par Galaxy S aur A series ke camera aur display khud check karke phone lena kaafi aasan raha, staff bhi bahut cooperative hai.',
-    'purana phone exchange karke easy EMI par naya Samsung 5G liya, Nicholson Road Sadar Bazar ke is official showroom par sab kaam jaldi aur bina jhanjhat ke ho gaya.',
-    'sealed box aur genuine GST bill ki tension nahi rehti jab aap Samsung Experience Store Ambala Cantt se lete ho, unhone data transfer bhi aaram se karwa diya.',
-  ],
-};
 
 /* =====================================================================
-   ENGINE  (Permanent 3–6 Line / 20–50 Word Rotation + Strict Opening Diversity)
+   CRISP LENGTH SYSTEM (Strictly 3 to 6 Lines · 20 to 50 Words)
+   ===================================================================== */
+const LENGTHS = [
+  { w: 26, lines: 3, bucket: 'compact',  min: 20, max: 27, rule: 'STRICTLY THREE crisp lines (2 natural sentences, 20 to 27 words total). Keep it concise and punchy.' },
+  { w: 30, lines: 4, bucket: 'balanced', min: 28, max: 35, rule: 'FOUR neat lines (2 to 3 sentences, 28 to 35 words total). Balanced, natural and specific.' },
+  { w: 26, lines: 5, bucket: 'balanced', min: 36, max: 43, rule: 'FIVE natural lines (3 sentences, 36 to 43 words total). Share concrete Samsung product and showroom details concisely.' },
+  { w: 18, lines: 6, bucket: 'detailed', min: 44, max: 50, rule: 'SIX crisp lines (3 to 4 sentences, 44 to 50 words total — NEVER exceed 50 words).' },
+];
+
+/* =====================================================================
+   ENGINE HELPERS & SERVER MEMORY
    ===================================================================== */
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 const chance = (p) => Math.random() < p;
-const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
 const countWords = (t) => t.trim().split(/\s+/).filter(Boolean).length;
 
 function pickWeighted(items) {
@@ -599,114 +604,50 @@ function pickWeighted(items) {
   return items[0];
 }
 
-function pickModel(recentModels) {
-  const flat = [];
-  for (const sr of MODEL_SERIES) {
-    const total = sr.variants.reduce((a, v) => a + v[1], 0);
-    for (const [name, vw] of sr.variants) {
-      if (recentModels.includes(name)) continue;
-      flat.push({ name, series: sr.n, w: sr.w * (vw / total) });
-    }
-  }
-  return pickWeighted(flat.length ? flat : [{ name: MODEL_SERIES[0].variants[0][0], series: MODEL_SERIES[0].n, w: 1 }]);
-}
-
-/* ---- Permanent Concise Length System (3 to 6 Lines · Strictly 20 to 50 Words) ---- */
-const LENGTHS = [
-  {
-    w: 26,
-    lines: 3,
-    bucket: 'compact',
-    min: 20,
-    max: 27,
-    rule: 'STRICTLY THREE crisp lines (2 natural sentences, 20 to 27 words total). Keep it concise and punchy.',
-  },
-  {
-    w: 30,
-    lines: 4,
-    bucket: 'balanced',
-    min: 28,
-    max: 35,
-    rule: 'FOUR neat lines (2 to 3 sentences, 28 to 35 words total). Balanced, natural and specific.',
-  },
-  {
-    w: 26,
-    lines: 5,
-    bucket: 'balanced',
-    min: 36,
-    max: 43,
-    rule: 'FIVE natural lines (3 sentences, 36 to 43 words total). Share concrete Samsung buying and showroom details concisely.',
-  },
-  {
-    w: 18,
-    lines: 6,
-    bucket: 'detailed',
-    min: 44,
-    max: 50,
-    rule: 'SIX crisp lines (3 to 4 sentences, 44 to 50 words total — NEVER exceed 50 words).',
-  },
-];
-
 const SERVER_LENGTHS = [];
 const SERVER_OPENERS = [];
 const SERVER_KWS = [];
+const HISTORY = [];
+const HITS = new Map();
 
-function chooseLength(recent, minLines = 3) {
+function chooseLength(recent) {
   const history = recent.length ? recent : SERVER_LENGTHS;
   const lastEntries = history.filter((r) => r && r.lines).slice(-3);
   const lastLines = lastEntries.map((r) => r.lines);
-  const lastBucket = lastEntries.length
-    ? lastEntries[lastEntries.length - 1].bucket ||
-      (lastEntries[lastEntries.length - 1].lines <= 3
-        ? 'compact'
-        : lastEntries[lastEntries.length - 1].lines <= 5
-          ? 'balanced'
-          : 'detailed')
-    : null;
+  const lastBucket = lastEntries.length ? lastEntries[lastEntries.length - 1].bucket : null;
 
-  let pool = LENGTHS.filter((x) => x.lines >= minLines);
-
+  let pool = LENGTHS.filter((x) => !lastLines.includes(x.lines));
   if (lastBucket) {
     const diffBucket = pool.filter((x) => x.bucket !== lastBucket);
     if (diffBucket.length) pool = diffBucket;
   }
-
-  const freshLines = pool.filter((x) => !lastLines.includes(x.lines));
-  if (freshLines.length) pool = freshLines;
-
-  return pickWeighted(pool);
+  return pickWeighted(pool.length ? pool : LENGTHS);
 }
 
 function choosePersona(recent) {
-  const lastVoices = recent.map((r) => r.voice).filter(Boolean).slice(-12);
-  const lastClass = recent.map((r) => r.cls).filter(Boolean).slice(-2);
-
-  let pool = PERSONAS.filter((v) => !lastVoices.includes(v.id));
-  if (lastClass.length === 2 && lastClass[0] === lastClass[1]) {
-    const diffClass = pool.filter((v) => v.cls !== lastClass[1]);
-    if (diffClass.length) pool = diffClass;
-  }
+  const lastVoices = recent.map((r) => r.voice).filter(Boolean).slice(-8);
+  const pool = PERSONAS.filter((v) => !lastVoices.includes(v.id));
   return pick(pool.length ? pool : PERSONAS);
 }
 
 function chooseTopic(recent) {
-  const last = recent.map((r) => r.topic).filter(Boolean).slice(-12);
+  const last = recent.map((r) => r.topic).filter(Boolean).slice(-10);
   const pool = ALL_TOPICS.filter((t) => !last.includes(t));
   return TOPICS[pick(pool.length ? pool : ALL_TOPICS)];
 }
 
-// Single-keyword selection only; "All" returns [] so chooseTopic() rotates all 12 topics!
+// "All" returns [] so chooseTopic() rotates across all 12 verified Galaxy & store angles
 function chosenChips(body) {
   const labels = Array.isArray(body.selectedChips) ? body.selectedChips : [];
   const valid = labels
-    .filter((l) => typeof l === 'string' && l !== 'All' && CHIPS[l])
+    .filter((l) => typeof l === 'string' && l !== 'All' && Boolean(CHIPS[l]))
     .slice(0, 1);
   return valid.map((l) => ({ label: l, ...CHIPS[l] }));
 }
 
-function chooseFrom(list, key, recent, n = 8, serverFallback = []) {
-  const clientUsed = recent.map((r) => r[key]).filter((v) => v !== undefined && v !== null);
-  const combined = [...serverFallback, ...clientUsed].slice(-n);
+function chooseFrom(list, key, recent, n = 8, serverBackup = []) {
+  const last = recent.map((r) => r[key]).filter(Boolean).slice(-n);
+  const combined = [...last, ...serverBackup.slice(-n)];
   let pool = list.filter((x) => !combined.includes(x));
   if (!pool.length && list.length > 2) {
     const lastTwo = combined.slice(-2);
@@ -723,11 +664,12 @@ function chooseKeyword(recent, allowedList = SEO_KEYWORDS) {
 }
 
 const BANNED_OPENINGS = [
-  'Great', 'Best', 'Amazing', 'Excellent', 'Highly recommend', 'Bhai', 'Superb', 'Awesome', 'The staff here',
-  'Outstanding', 'Fantastic', 'Wonderful', 'Perfect', 'Must visit', 'Trust me',
+  'Great', 'Best', 'Amazing', 'Excellent', 'Highly recommend', 'Bhai', 'Superb', 'Awesome',
+  'The staff here', 'Outstanding', 'Fantastic', 'Wonderful', 'Perfect', 'Must visit', 'Trust me',
 ];
 
-const AI_PHRASES = /seamless|hassle[- ]free|top[- ]notch|look no further|go-to|game[- ]changer|one[- ]stop|unparalleled|exceptional|impeccable|commendable|must[- ]visit|highly recommended|hands down|truly|delighted|kudos|—|–/i;
+const AI_PHRASES =
+  /seamless|hassle[- ]free|top[- ]notch|look no further|go-to|game[- ]changer|one[- ]stop|unparalleled|exceptional|impeccable|commendable|must[- ]visit|highly recommended|hands down|truly|delighted|kudos|—|–/i;
 
 const DANGLING = new Set([
   'to', 'aur', 'ki', 'ke', 'ka', 'se', 'me', 'mein', 'par', 'pe', 'ko', 'toh',
@@ -738,26 +680,23 @@ const DANGLING = new Set([
 const HINDI_WORDS = new Set([
   'hai', 'hain', 'nahi', 'nahin', 'bahut', 'bohot', 'bhot', 'mera', 'meri', 'mere', 'mujhe', 'hume',
   'aur', 'ki', 'ke', 'ka', 'ko', 'se', 'par', 'pe', 'tha', 'thi', 'kiya', 'mila', 'mil', 'gaya', 'gayi',
-  'liya', 'wala', 'wale', 'jo', 'kaafi', 'accha', 'acha', 'achha', 'sach', 'yahan', 'yaha', 'kar', 'karke', 'raha',
-  'rahe', 'rahi', 'laga', 'lagi', 'bilkul', 'ekdum', 'sab', 'kuch', 'koi', 'phir', 'fir', 'bhi', 'toh', 'lekin',
-  'isliye', 'abhi', 'dekh', 'dekha', 'diya', 'dikhaya', 'samjhaya', 'sahi', 'naya', 'purana', 'aap', 'aapne',
-  'paise', 'kam', 'jyada', 'zyada', 'badhiya', 'mast', 'yaar', 'mein', 'yeh', 'ye', 'woh', 'wo', 'ne', 'hu', 'hun', 'tak', 'wahan', 'sabse',
+  'liya', 'wala', 'wale', 'jo', 'kaafi', 'accha', 'acha', 'achha', 'sach', 'yahan', 'yaha', 'kar', 'karke',
+  'raha', 'rahe', 'rahi', 'laga', 'lagi', 'bilkul', 'ekdum', 'sab', 'kuch', 'koi', 'phir', 'fir', 'bhi',
+  'toh', 'lekin', 'isliye', 'abhi', 'dekh', 'dekha', 'diya', 'dikhaya', 'samjhaya', 'sahi', 'naya', 'purana',
+  'aap', 'aapne', 'paise', 'kam', 'jyada', 'zyada', 'badhiya', 'mast', 'yaar', 'mein', 'yeh', 'ye', 'woh',
+  'wo', 'ne', 'hu', 'hun', 'tak', 'wahan', 'sabse', 'liya', 'karwaya', 'kafi', 'badiya', 'ekdam',
 ]);
 
 const KW_STOP_WORDS = new Set([
   'samsung', 'experience', 'store', 'smartcafe', 'ambala', 'cantt', 'cantonment',
-  'nicholson', 'road', 'sadar', 'bazar', 'haryana', 'galaxy', 'mobile', 'phone',
-  'phones', 'showroom', 'best', 'near', 'in', 'and', 'for', 'buy',
+  'nicholson', 'road', 'sadar', 'bazar', 'haryana', 'galaxy', 'showroom', 'best', 'near', 'in', 'and', 'for', 'buy',
 ]);
 
-/* ------------------ Memory & 120-Review Anti-Repetition (Upgraded Opening Guards) ------------------ */
-const HISTORY = [];
-const HITS = new Map();
-
-const cleanTokens = (text) => text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
+const cleanTokens = (text) =>
+  text.toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(Boolean);
 const firstWordOf = (text) => cleanTokens(text)[0] || '';
 const opening2Of = (text) => cleanTokens(text).slice(0, 2).join(' ');
-const openingOf = (text) => cleanTokens(text).slice(0, 3).join(' ');
+const opening3Of = (text) => cleanTokens(text).slice(0, 3).join(' ');
 
 const wordSet = (t) =>
   new Set(
@@ -768,54 +707,38 @@ const wordSet = (t) =>
       .filter((w) => w.length > 2 && !KW_STOP_WORDS.has(w))
   );
 
-function tooSimilar(text, recent) {
-  const open3 = openingOf(text);
-  const open2 = opening2Of(text);
+function tooSimilar(text, recent, strictOpening = true) {
   const w1 = firstWordOf(text);
+  const o2 = opening2Of(text);
+  const o3 = opening3Of(text);
 
-  const clientOpen3 = recent.map((r) => r.open).filter(Boolean);
-  const clientOpen2 = recent.map((r) => r.open2 || (r.open ? r.open.split(' ').slice(0, 2).join(' ') : '')).filter(Boolean);
-  const clientFirst4 = recent.slice(-4).map((r) => r.first || (r.open ? r.open.split(' ')[0] : '')).filter(Boolean);
+  const recentO3 = recent.map((r) => r.open).filter(Boolean);
+  const recentO2 = recent.map((r) => r.open2).filter(Boolean);
+  const recentW1 = recent.map((r) => r.first || r.open1).filter(Boolean).slice(-4);
 
-  if (clientOpen3.includes(open3) || clientOpen2.includes(open2)) return true;
-  if (w1 && clientFirst4.includes(w1)) return true;
-
-  const serverLast4First = HISTORY.slice(-4).map((h) => h.first).filter(Boolean);
-  if (w1 && serverLast4First.includes(w1)) return true;
-
-  const serverLast25Open2 = HISTORY.slice(-RECENT_WINDOW).map((h) => h.open2).filter(Boolean);
-  if (open2 && serverLast25Open2.includes(open2)) return true;
+  if (recentO3.includes(o3) || recentO2.includes(o2)) return true;
+  if (strictOpening && recentW1.includes(w1)) return true;
 
   const ws = wordSet(text);
-  for (const h of HISTORY) {
-    if (h.open === open3) return true;
-    if (ws.size < 7 || h.ws.size < 7) continue;
+  for (const h of HISTORY.slice(-40)) {
+    if (h.o3 === o3 || h.o2 === o2) return true;
+    if (ws.size < 6 || h.ws.size < 6) continue;
     let inter = 0;
     for (const w of ws) if (h.ws.has(w)) inter++;
     const union = ws.size + h.ws.size - inter || 1;
-    if (inter / union > 0.36) return true;
+    if (inter / union > 0.4) return true;
   }
   return false;
 }
 
 function remember(text) {
   HISTORY.push({
-    first: firstWordOf(text),
-    open2: opening2Of(text),
-    open: openingOf(text),
+    w1: firstWordOf(text),
+    o2: opening2Of(text),
+    o3: opening3Of(text),
     ws: wordSet(text),
   });
   while (HISTORY.length > HISTORY_SIZE) HISTORY.shift();
-}
-
-function getRecentAvoidOpenings(recent, extraAvoid = []) {
-  const fromClient = recent.slice(-8).map((r) => r.open2 || r.open).filter(Boolean);
-  const fromServer = HISTORY.slice(-8).map((h) => h.open2).filter(Boolean);
-  const firstWords = [
-    ...recent.slice(-4).map((r) => r.first || (r.open ? r.open.split(' ')[0] : '')),
-    ...HISTORY.slice(-4).map((h) => h.first),
-  ].filter(Boolean);
-  return [...new Set([...extraAvoid, ...fromClient, ...fromServer, ...firstWords])].slice(0, 14);
 }
 
 function rateLimited(request) {
@@ -827,10 +750,10 @@ function rateLimited(request) {
   if (HITS.size > 2000) {
     for (const [k, v] of HITS) if (!v.some((t) => now - t < 5 * 60 * 1000)) HITS.delete(k);
   }
-  return arr.length > 35;
+  return arr.length > 45;
 }
 
-/* ------------------ Auto-Repair & Cleaning Pipeline ------------------ */
+/* ------------------ Cleaning & Auto-Repair Pipeline ------------------ */
 function scrubRobotic(text) {
   const startedUpper = /^[A-Z]/.test(text);
   let t = text
@@ -902,7 +825,7 @@ function trimToLimit(text, maxWords, stillOk) {
   const tail = m ? m[2].trim() : '';
   const sentences = core.split(/(?<=[.,])\s+/).filter(Boolean);
 
-  while (countWords(sentences.join(' ')) > maxWords && sentences.length > 2) {
+  while (countWords(sentences.join(' ')) > maxWords && sentences.length > 1) {
     let removed = false;
     for (let i = sentences.length - 1; i >= 1; i--) {
       const test = sentences.filter((_, j) => j !== i).join(' ');
@@ -941,7 +864,7 @@ function hindiCount(text) {
 
 function languageOk(text, language, words) {
   const h = hindiCount(text);
-  if (language === 'HINGLISH') return h >= Math.max(2, Math.floor(words * 0.18));
+  if (language === 'HINGLISH') return h >= Math.max(2, Math.floor(words * 0.16));
   return h <= 2;
 }
 
@@ -950,126 +873,98 @@ function startsBanned(text) {
   return BANNED_OPENINGS.some((b) => t.startsWith(b.toLowerCase()));
 }
 
-/* ------------------ Compressed Prompt Builder (3–6 Lines + Strictly Samsung Selling) ------------------ */
-function buildPrompt(body, recent, extraAvoidOpenings = []) {
+/* ------------------ Strict Prompt Builder (Zero Prompt Pollution) ------------------ */
+function buildPrompt(body, recent, retryHint = '') {
   const language = body.language === 'HINGLISH' ? 'HINGLISH' : 'ENGLISH';
-  const businessName = String(body.businessName || 'Samsung Experience Store Ambala Cantt').slice(0, 120);
-  const category = String(body.category || 'EXCLUSIVE SAMSUNG MOBILE SHOWROOM & EXPERIENCE STORE IN AMBALA CANTT').slice(0, 200);
-  const description = String(
-    body.description ||
-      '4.7-star official Samsung Experience Store (SmartCafe – Excellent) at Shop No. 5499, Nicholson Road, opposite Bank of Maharashtra, Sadar Bazar, Ambala Cantt, Haryana 133001 (open daily 10 AM – 9 PM), exclusively selling all Samsung Galaxy smartphone models (Galaxy S Series, Galaxy Z Fold & Z Flip, Galaxy A Series, Galaxy M & F Series) with live demo tables, genuine sealed stock, official GST bill & warranty, EMI & exchange offers, original Samsung accessories and complete phone setup / data transfer support.'
-  ).slice(0, 600);
+  const businessName = String(body.businessName || 'Samsung SmartCafe Ambala Cantt').slice(0, 120);
   const city = String(body.city || 'Sadar Bazar, Ambala Cantt, Haryana').slice(0, 120);
 
-  const recentModels = recent.map((r) => r.model).filter(Boolean).slice(-6);
   const chips = chosenChips(body);
   const activeChip = chips[0] || null;
-  const isStrictChip = Boolean(activeChip && activeChip.strictRule);
+  const isStrictChip = Boolean(activeChip);
 
-  const length = chooseLength(recent, 3);
-  const isDetailed = length.bucket === 'detailed';
-
-  const picked = !isStrictChip && chance(0.55) ? pickModel(recentModels) : null;
-  const model = picked ? picked.name : null;
-
+  const length = chooseLength(recent);
   const persona = isStrictChip
     ? { id: `chip_${activeChip.id}`, cls: 'middle', text: pick(activeChip.personas) }
     : choosePersona(recent);
 
   const primaryTopic = activeChip
-    ? { id: activeChip.id, text: activeChip.text, must: activeChip.must, forbid: activeChip.forbid || null }
+    ? { id: activeChip.id, label: activeChip.label, text: activeChip.text, must: activeChip.must, forbid: activeChip.forbid || null }
     : chooseTopic(recent);
-  const extraChips = [];
-
-  let bonusTopic = null;
-  if (length.lines >= 5 && (isDetailed || chance(0.55))) {
-    const bonusPool = isStrictChip ? SUPPORTING_TOPICS : ALL_TOPICS;
-    const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-12);
-    const freshPool = bonusPool.filter((t) => t !== primaryTopic.id && !recentTopics.includes(t));
-    const candidateKey = pick(freshPool.length ? freshPool : bonusPool.filter((t) => t !== primaryTopic.id));
-    if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
-  }
 
   const opener = isStrictChip
     ? chooseFrom(activeChip.openers, 'opener', recent, 4, SERVER_OPENERS)
-    : chooseFrom(OPENERS, 'opener', recent, 9, SERVER_OPENERS);
+    : chooseFrom(OPENERS, 'opener', recent, 7, SERVER_OPENERS);
+
   const middleFlow = isStrictChip
     ? pick(activeChip.middleFlows)
-    : chooseFrom(MIDDLE_FLOWS, 'mid', recent, 5);
-  const ending = chooseFrom(ENDINGS, 'ending', recent, 5);
+    : `describe ${primaryTopic.text} along with the genuine sealed products, live demo and helpful Samsung staff`;
 
-  const hasSpellingSlip = chance(0.10);
-  const style = hasSpellingSlip
-    ? 'casual WhatsApp typing with 1 or 2 natural human spelling slips (like real shoppers typing fast on phone)'
+  const ending = chooseFrom(ENDINGS, 'ending', recent, 3);
+  const style = chance(0.10)
+    ? 'casual WhatsApp typing with 1 natural human spelling slip'
     : pick(WRITING_STYLES);
-  const useFullStop = chance(0.80);
+  const useFullStop = chance(0.82);
   const hinglishLevel = pick(HINGLISH_LEVELS);
-  const buyerLine = isStrictChip
-    ? pick(activeChip.buyerLines) + ' '
-    : chance(0.5)
-      ? pick(BUYER_LINES) + ' '
-      : '';
+  const buyerLine = isStrictChip ? pick(activeChip.buyerLines) + ' ' : '';
 
-  const mentionName = chance(0.45);
-  const mentionStaff = false;
-  const useEmoji = chance(0.08);
-
+  const mentionName = chance(0.55);
+  const useEmoji = chance(0.06);
   const seo = chooseKeyword(recent, isStrictChip ? activeChip.seoKeywords : SEO_KEYWORDS);
   const kwPlacement = pick(KEYWORD_PLACEMENTS);
-  const avoidOpenings = getRecentAvoidOpenings(recent, extraAvoidOpenings);
+
+  const recentFirstWords = [...new Set(recent.map((r) => r.first || r.open1).filter(Boolean).slice(-5))];
+  const recentOpenStarts = [...new Set(recent.map((r) => r.open2).filter(Boolean).slice(-6))];
 
   const languageBlock =
     language === 'HINGLISH'
-      ? `LANGUAGE: HINGLISH = Hindi sentences typed in Roman/English letters like an Ambala / Haryana shopper on WhatsApp. Level: ${hinglishLevel}. Hindi grammar (hai, tha, kiya, mila, nahi, bahut, aur, ke liye). Samsung/Galaxy/showroom/SEO words can stay in English. Never write a full English sentence. No Devanagari or Gurmukhi.`
-      : `LANGUAGE: Simple natural Indian English. Do not use Hindi words.`;
-
-  const examples = shuffle(EXAMPLES[language]).map((e) => `- ${e}`).join('\n');
+      ? `LANGUAGE: HINGLISH = Natural Hindi sentences written in English/Roman letters like an Ambala / Haryana shopper on WhatsApp. Level: ${hinglishLevel}. Use Hindi grammar (hai, tha, kiya, liya, mila, nahi, bahut, aur, ke liye). Keep Samsung/product terms in English. Never write a pure English sentence. Never use Devanagari or Gurmukhi.`
+      : `LANGUAGE: Simple, warm, natural Indian English. Do not use Hindi words.`;
 
   const punctuationRule = useFullStop
-    ? `- FULL STOPS: End every sentence with a full stop (.) and end the review with a full stop (.). No exclamation marks or dashes.`
-    : `- NO FULL STOPS: Do NOT use a full stop (.) anywhere. Use commas, "aur"/"and", or natural flow.`;
+    ? `- FULL STOPS: End every sentence with a full stop (.) and finish with a full stop (.). No exclamation marks or dashes.`
+    : `- NO FULL STOPS: Do not use full stops (.). Use commas and natural flow.`;
+
+  // Zero prompt pollution: specific chip only sees clean venue info, not unrelated product categories
+  const aboutBlock = isStrictChip ? VENUE_ONLY_ABOUT : FULL_ABOUT;
+  const serviceContext = isStrictChip
+    ? `ONLY for "${activeChip.label}" (${activeChip.text})`
+    : `for ${primaryTopic.text} (part of ${PRODUCT_WORD})`;
 
   const prompt = `${languageBlock}
 
-You are ${persona.text}. ${buyerLine}You visited this ${SHOP_WORD} for ${isStrictChip ? activeChip.text : PRODUCT_WORD} and are writing a Google Maps review.
-Business: ${businessName} (${city}) | ${category}
-About: ${description}
+You are ${persona.text}. ${buyerLine}You visited this ${SHOP_WORD} (${businessName}, ${city}) ${serviceContext} and are writing a real Google Maps review.
+Store Info: ${aboutBlock}
 
-Tone samples (feel only — NEVER copy their opening words or sentence structure):
-${examples}
-
-THIS REVIEW:
-- TARGET LENGTH (CRITICAL — DO NOT EXCEED 50 WORDS): ${length.rule} Stay strictly between ${length.min} and ${length.max} words (overall hard limit: 20 to 50 words max).
-- Main topic: ${primaryTopic.text}.
-${isStrictChip ? `- STRICT CATEGORY BOUNDARY: ${activeChip.strictRule}` : ''}
-${bonusTopic ? `- Also weave in a brief natural mention of ${bonusTopic.text}.` : '- Keep it focused strictly on the main topic.'}
+THIS REVIEW (FOLLOW EVERY CONSTRAINT STRICTLY):
+- TARGET LENGTH (CRITICAL): ${length.rule} Stay strictly between ${length.min} and ${length.max} words (overall hard cap: 20 to 50 words).
+- MAIN SELECTED PRODUCT / TOPIC: ${primaryTopic.text}.
+${isStrictChip ? `- STRICT CATEGORY BOUNDARY (ZERO DEVIATION): ${activeChip.strictRule}` : ''}
 - Style: ${style}.
 - Opening angle: ${opener}.
-${length.lines >= 4 ? `- Middle flow: ${middleFlow}.` : ''}
+- Core detail: ${middleFlow}.
 - Ending: ${ending}.
-- SEO KEYWORD (MANDATORY): Naturally include the phrase "${seo}" ${kwPlacement}.
-${mentionName ? `- Mention "Samsung Experience Store" or "Samsung Experience Store Ambala Cantt" once naturally.` : '- Do not repeat the full store name.'}
-${model ? `- You may mention ${model}.` : ''}
-${mentionStaff ? `- Mention "${OWNER_NAME}" once naturally.` : '- Do not invent any person name.'}
-${useEmoji ? '- One emoji at the very end is allowed.' : '- No emojis.'}
+- SEO KEYWORD (MANDATORY): Naturally weave "${seo}" ${kwPlacement}.
+${mentionName ? `- Mention "Samsung SmartCafe" or "Samsung Experience Store Ambala Cantt" once naturally.` : '- Do not repeat the full store name.'}
+${useEmoji ? '- One subtle emoji at the very end is okay.' : '- No emojis.'}
+${recentOpenStarts.length ? `- FRESH OPENING MANDATORY: Do NOT start with any of these recent starts: ${recentOpenStarts.join(', ')}. Avoid starting with these first words: ${recentFirstWords.join(', ')}.` : ''}
+${retryHint ? `- RETRY CORRECTION (CRITICAL): ${retryHint}` : ''}
 
-RULES:
-- ONE single paragraph. No line breaks, bullets, or title.
+STRICT RULES:
+- ONE single paragraph. No line breaks, bullets, quotes, or headings.
 ${punctuationRule}
 - Never start with: ${BANNED_OPENINGS.join(', ')}.
-${avoidOpenings.length ? `- FRESH OPENING MANDATORY: Do NOT start your review with any of these recently used opening words/phrases: ${avoidOpenings.join(', ')}.` : ''}
-- Sound like a real human buyer praising from the heart, not an ad. No hashtags, slogans, keyword stuffing, or heavy marketing words.
-- STRICT BUSINESS BOUNDARY (CRITICAL):
-  1. This is an EXCLUSIVE SAMSUNG MOBILE SELLING SHOWROOM ONLY (Samsung Experience Store / SmartCafe).
-  2. ONLY talk about buying/testing Samsung smartphones (Galaxy S, Z Fold, Z Flip, A, M, F series) and original Samsung mobile accessories.
-  3. NEVER mention phone repairs, screen replacement, servicing, or service center work.
-  4. NEVER mention other phone brands (iPhone, Apple, Vivo, Oppo, OnePlus, Xiaomi, Redmi, Realme, Pixel, Motorola).
-  5. NEVER mention TVs, fridges, ACs, washing machines, or home appliances.
-  6. NEVER mention Shilpa Agencies, SmartPlaza, Kohli Telecom, NFC payment, or wheelchair tags.
-- No fake facts: no exact rupee phone prices, no fake discount percentages.
-- Complete thought only. Output ONLY the review text.`;
+- Sound like a real human buyer praising from the heart, never like an ad or template.
+- STRICT 4-CATEGORY SAMSUNG ONLY: This official Samsung SmartCafe is the best-selling showroom in Ambala Cantt and EXCLUSIVELY sells ONLY:
+  (1) Galaxy Smartphones (Galaxy Z Fold/Flip, Galaxy S including S26 series, Galaxy A series with live demo units),
+  (2) Wearables & Audio (Galaxy Watch Ultra, Watch8/9, Watch7, Galaxy Buds4 / Buds4 Pro, Galaxy Ring),
+  (3) Tablets & Galaxy Books (Galaxy Tab S & Tab A, Galaxy Book4 & Book6 laptops), and
+  (4) Original Mobile Accessories (chargers, cables, cases, covers, screen protectors).
+- HARD PRODUCT BLOCK: NEVER mention TVs (QLED/OLED/Frame), Soundbars, Refrigerators/Fridges, Washing Machines, Air Dresser, ACs, Air Purifiers, Microwaves, Dishwashers, Vacuum Cleaners, Smart Home appliances, Gaming Monitors, or SSDs. They do NOT sell home appliances or TVs!
+- BRAND & STORE ACCURACY: NEVER mention any competitor brand (Apple, iPhone, iPad, MacBook, AirPods, Vivo, Oppo, OnePlus, Xiaomi, Redmi, Realme, Moto, Pixel, HP, Dell, Lenovo, Sony, JBL, boAt). NEVER mention Shilpa Agencies (SmartPlaza), Kohli Telecom, phone repairs, service center, NFC payment, wheelchair tags, exact rupee prices, or fake discount percentages.
+- Complete thought only. Output ONLY the final review text.`;
 
-  return { prompt, length, persona, topic: primaryTopic, extraChips, opener, middleFlow, ending, seo, model, language, useFullStop };
+  return { prompt, length, persona, topic: primaryTopic, opener, ending, seo, language, useFullStop };
 }
 
 async function callGemini(apiKey, payload, signal) {
@@ -1086,19 +981,29 @@ async function callGemini(apiKey, payload, signal) {
   return { res, data };
 }
 
-/* ------------------ Single-Shot Attempt + Auto-Repair (Hard 20–50 Word Cap) ------------------ */
-async function attempt(apiKey, body, recent, signal, strict = true, extraAvoidOpenings = []) {
-  const built = buildPrompt(body, recent, extraAvoidOpenings);
-  const { prompt, length, persona, topic, extraChips, opener, middleFlow, ending, seo, model, language, useFullStop } = built;
+/* ------------------ Single Attempt + Strict Validation ------------------ */
+async function attempt(apiKey, body, recent, signal, round, retryHint) {
+  const strict = round === 0;
+  const built = buildPrompt(body, recent, retryHint);
+  const { prompt, length, persona, topic, opener, ending, seo, language, useFullStop } = built;
 
   const payload = {
-    contents: [{ role: 'user', parts: [{ text: `Write the review for ${body.businessName || 'Samsung Experience Store Ambala Cantt'} now.` }] }],
+    contents: [
+      {
+        role: 'user',
+        parts: [
+          {
+            text: `Write a fresh Google Maps review strictly focused on "${topic.label || topic.id}" for ${body.businessName || 'Samsung SmartCafe Ambala Cantt'} now.`,
+          },
+        ],
+      },
+    ],
     systemInstruction: { parts: [{ text: prompt }] },
     generationConfig: {
+      temperature: round === 0 ? 0.95 : 1.05,
+      topP: 0.95,
       maxOutputTokens: MAX_OUTPUT_TOKENS,
-      thinkingConfig: {
-        thinkingLevel: 'minimal',
-      },
+      thinkingConfig: { thinkingLevel: 'minimal' },
     },
   };
 
@@ -1118,45 +1023,60 @@ async function attempt(apiKey, body, recent, signal, strict = true, extraAvoidOp
     review = fixCutOff(cleanReview(review, useFullStop));
     if (looksCutOff(review)) return { ok: false, error: 'Review ended mid-sentence.' };
 
-    const stillOk = (t) => topic.must.test(t) && extraChips.every((c) => c.must.test(t));
+    const stillOk = (t) => topic.must.test(t) && (!topic.forbid || !topic.forbid.test(t));
 
     let words = countWords(review);
-    const hardCap = Math.min(50, length.max + 2);
-    if (words > hardCap) {
-      review = trimToLimit(review, Math.min(50, length.max), stillOk);
+    if (words > 52) {
+      review = trimToLimit(review, 50, stillOk);
       words = countWords(review);
     }
 
     review = finalizeReview(review, useFullStop);
     words = countWords(review);
 
-    const maxAllowed = strict ? Math.min(50, length.max + 2) : 54;
-    const minAllowed = strict ? Math.max(20, length.min - 2) : 16;
+    const maxAllowed = strict ? Math.min(52, length.max + 5) : 56;
+    const minAllowed = strict ? Math.max(16, length.min - 4) : 14;
 
-    if (words > maxAllowed) return { ok: false, error: 'Review too long (max 50 words).', rejectedOpen: opening2Of(review) };
-    if (words < minAllowed) return { ok: false, error: 'Review too short (min 20 words).', rejectedOpen: opening2Of(review) };
-    if (/[\u0900-\u097F\u0A00-\u0A7F]/.test(review)) return { ok: false, error: 'Non-Latin script used.' };
-    if (AI_PHRASES.test(review)) return { ok: false, error: 'Robotic phrase used.' };
-    if (startsBanned(review)) return { ok: false, error: 'Banned opening used.', rejectedOpen: opening2Of(review) };
-    if (!languageOk(review, language, words)) return { ok: false, error: 'Wrong language style.' };
-    if (!topic.must.test(review)) return { ok: false, error: 'Review missed the selected topic.' };
-    if (topic.forbid && topic.forbid.test(review)) return { ok: false, error: 'Review mentioned an unrelated category.' };
-
-    // Strict Client Guardrails: ONLY Samsung Mobile Selling (Zero Repairs / Zero Other Brands / Zero Appliances)
-    if (/\b(repair|repaired|repairing|repairs|service center|servicing|broken screen|screen replacement|motherboard|battery replacement)\b/i.test(review)) {
-      return { ok: false, error: 'Mentioned mobile repair/service center instead of mobile selling.' };
-    }
-    if (/\b(iphone|apple|vivo|oppo|oneplus|xiaomi|redmi|realme|motorola|moto|pixel|nothing|iqoo|nokia)\b/i.test(review)) {
-      return { ok: false, error: 'Mentioned a non-Samsung phone brand.' };
-    }
-    if (/\b(fridge|refrigerator|washing machine|air conditioner|microwave|smart tv|led tv|television|shilpa agencies|smartplaza|kohli telecom|nfc|wheelchair)\b/i.test(review)) {
-      return { ok: false, error: 'Mentioned home appliance, another Ambala store, or technical jargon.' };
+    if (words > maxAllowed) return { ok: false, error: 'Keep the review concise (strictly 20 to 50 words).' };
+    if (words < minAllowed) return { ok: false, error: 'Review was too short; write 20 to 45 words.' };
+    if (/[\u0900-\u097F\u0A00-\u0A7F]/.test(review)) return { ok: false, error: 'Use only Latin/English letters, no Devanagari or Gurmukhi.' };
+    if (AI_PHRASES.test(review)) return { ok: false, error: 'Avoid robotic or ad-like buzzwords.' };
+    if (startsBanned(review)) return { ok: false, error: 'Do not use a banned generic opening.' };
+    if (!languageOk(review, language, words)) {
+      return {
+        ok: false,
+        error:
+          language === 'HINGLISH'
+            ? 'Write natural Roman Hindi (Hinglish) using Hindi grammar words like hai, tha, liya, bahut, aur.'
+            : 'Write pure natural Indian English with no Hindi words.',
+      };
     }
 
-    if (extraChips.some((c) => !c.must.test(review))) return { ok: false, error: 'Review missed a selected keyword.' };
+    // Strict Samsung-only & keyword compliance — ALWAYS enforced on every round
+    if (!topic.must.test(review)) {
+      return {
+        ok: false,
+        error: `You MUST clearly talk about "${topic.label || topic.text}". Stay strictly on this selected Samsung category.`,
+      };
+    }
+    if (topic.forbid && topic.forbid.test(review)) {
+      return {
+        ok: false,
+        error: `You mentioned an unrelated product! Stay 100% strictly on "${topic.label || topic.id}" ONLY.`,
+      };
+    }
+    if (/\b(qled|neo qled|oled|crystal uhd|the frame|frame tv|8k tv|tv|tvs|television|soundbar|home audio|refrigerator|refrigerators|fridge|bespoke|double door|side by side|french door|washing machine|washer|air dresser|air conditioner|windfree|inverter ac|air purifier|microwave|convection|dishwasher|vacuum|robot vacuum|smart home|odyssey|gaming monitor|monitor|ssd|ssds)\b/i.test(review)) {
+      return { ok: false, error: 'Never mention TVs, monitors, SSDs or home appliances — this SmartCafe ONLY sells Galaxy smartphones, wearables/audio, tablets/Galaxy Books and mobile accessories.' };
+    }
+    if (/\b(iphone|apple|ipad|macbook|airpods|vivo|oppo|oneplus|xiaomi|redmi|realme|motorola|moto|pixel|nothing|iqoo|nokia|lg|sony|jbl|boat|whirlpool|voltas|daikin|haier|godrej|bosch|panasonic|philips|hp|dell|lenovo|asus)\b/i.test(review)) {
+      return { ok: false, error: 'Mention ONLY Samsung Galaxy products — never mention any competitor brand.' };
+    }
+    if (/\b(shilpa agencies|smartplaza|kohli telecom|repair|repairs|service center|nfc|wheelchair|motherboard|soldering)\b/i.test(review)) {
+      return { ok: false, error: 'Never mention other Ambala stores, repairs/service centers, NFC, or wheelchair tags.' };
+    }
 
-    if (strict && tooSimilar(review, recent)) {
-      return { ok: false, error: 'Opening or wording too similar to an earlier review.', rejectedOpen: opening2Of(review) };
+    if (tooSimilar(review, recent, round < 2)) {
+      return { ok: false, error: 'Opening or wording was too similar to a recent review; start from a completely fresh angle and different first words.' };
     }
 
     return {
@@ -1170,13 +1090,12 @@ async function attempt(apiKey, body, recent, signal, strict = true, extraAvoidOp
         cls: persona.cls,
         topic: topic.id,
         opener,
-        mid: middleFlow,
         ending,
         seo,
-        model: model || null,
         first: firstWordOf(review),
+        open1: firstWordOf(review),
         open2: opening2Of(review),
-        open: openingOf(review),
+        open: opening3Of(review),
       },
     };
   } catch (e) {
@@ -1203,14 +1122,13 @@ export async function POST(request) {
       .slice(-RECENT_WINDOW);
 
     let lastError = 'Failed to generate review draft.';
-    const extraAvoidOpenings = [];
+    let retryHint = '';
 
     for (let round = 0; round < MAX_ROUNDS; round++) {
-      const strict = round < 2;
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), CALL_TIMEOUT_MS);
 
-      const result = await attempt(apiKey, body, recent, controller.signal, strict, extraAvoidOpenings);
+      const result = await attempt(apiKey, body, recent, controller.signal, round, retryHint);
       clearTimeout(timer);
 
       if (result.ok) {
@@ -1229,8 +1147,9 @@ export async function POST(request) {
         }
         return NextResponse.json({ review: result.review, meta: result.meta });
       }
-      if (result.rejectedOpen) extraAvoidOpenings.push(result.rejectedOpen);
+
       lastError = result.error;
+      retryHint = result.error;
     }
 
     throw new Error(lastError);
